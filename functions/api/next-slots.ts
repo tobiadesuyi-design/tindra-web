@@ -23,7 +23,7 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
   const r = await fetch('https://open.semble.io/graphql', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-token': env('SEMBLE_API_KEY') },
-    body: JSON.stringify({ query: QUERY, variables: { userIds: Object.keys(ids), locationIds: [env('SEMBLE_LOCATION_ID')], start: now.toISOString(), end: end.toISOString() } }),
+    body: JSON.stringify({ query: QUERY, variables: { userIds: Object.keys(ids), locationIds: env('SEMBLE_LOCATION_ID') ? [env('SEMBLE_LOCATION_ID')] : null, start: now.toISOString(), end: end.toISOString() } }),
   });
   if (!r.ok) throw new Error(`semble ${r.status}`);
   const j = await r.json();
