@@ -1,6 +1,6 @@
 # Build document
 
-Verdict: build the TINDRA website as a static-first React site in a GitHub repo, hosted on Cloudflare Pages, 1:1 with the v51 prototype, with Semble's embedded booking form doing booking and payment, and one Supabase edge function reading next available times. Six phases, P0 to P5. Nothing in the website holds patient data, so there is no database of patients, no accounts and no login.
+Verdict: build the TINDRA website as a static-first React site in a GitHub repo, hosted on Cloudflare Pages, 1:1 with the v51 prototype, with Semble's embedded booking form doing booking and payment, and one Cloudflare Pages Function reading next available times. Six phases, P0 to P5. Nothing in the website holds patient data, so there is no database of patients, no accounts and no login.
 
 ## Contents
 
@@ -41,7 +41,7 @@ Verdict: build the TINDRA website as a static-first React site in a GitHub repo,
 
 | Decision | Choice | Source |
 |---|---|---|
-| Build and hosting | GitHub repo built by a coding agent; Cloudflare Pages hosting; Supabase for two server functions; all free tiers | Tobi, 28 November (previously Lovable) |
+| Build and hosting | GitHub repo built by a coding agent; Cloudflare Pages hosting; Cloudflare Pages Functions for two server functions; all free tiers | Tobi, 28 November (previously Lovable) |
 | Booking and payment | Semble online booking form, embedded, Semble Pay | Tobi, `semble.md` |
 | Doctors | equal standing everywhere; Dr Sekaran listed first, then Dr Tuyindi | owners, 27 November (previously random order) |
 | Presh | "Dr Preshgena Sekaran, known as Presh"; never "Precious" | owners |
@@ -96,7 +96,7 @@ Layout rules
 | Styling | Tailwind theme generated from `contracts/tokens.json`; no inline colour values |
 | Content | `contracts/content.json` and per-page copy in `src/content/*.ts`, copied from the prototype word for word |
 | Server | Cloudflare Pages Functions: `/api/next-slots`, `/api/contact` |
-| Secrets | `SEMBLE_API_KEY`, `SEMBLE_USER_TT`, `SEMBLE_USER_PS`, `SEMBLE_LOCATION_ID`, `RESEND_API_KEY` in Supabase secrets |
+| Secrets | `SEMBLE_API_KEY`, `SEMBLE_USER_TT`, `SEMBLE_USER_PS`, `SEMBLE_LOCATION_ID`, `RESEND_API_KEY` in Cloudflare Pages environment variables |
 | Email | Resend, from `website@tindrahealth.co.uk` to `hello@tindrahealth.co.uk` |
 | Analytics | Plausible, cookieless, custom event `booking_step` |
 | Hosting | Cloudflare Pages, free plan, custom domain, automatic HTTPS; every merge to `main` deploys, every branch gets a preview link |

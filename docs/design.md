@@ -11,8 +11,8 @@ Proposition: **Seen soon. Heard properly.**
 | Element | Rule |
 |---|---|
 | Wordmark | TINDRA in spaced capitals over PRIVATE GP, inside a thin navy frame like a door plaque. SVG only. |
-| Display type | DM Serif Display 400. Headlines and the next-available times only. |
-| Text type | Inter Tight 400, 500, 600. Everything else. |
+| Display type | Figtree 600, tight tracking. Headlines. (Changed 28 Nov from DM Serif Display; the logo alone keeps Libre Caslon Display.) |
+| Text type | Figtree 400, 500, 600. Everything else. |
 | Ground | `#F8F6F2` warm off-white, with `#EFEBE4` bands. |
 | Ink | navy `#1E2B40`; secondary `#4E5666`; tertiary `#5E6573` (passes AA at 15 px). |
 | Accent | bronze `#86602F`, for prices only. |
