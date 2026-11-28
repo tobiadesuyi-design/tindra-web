@@ -122,9 +122,9 @@
         var head = first ? '' : '<p class="slotday">' + dd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) + '</p>';
         first = false;
         return head + '<div class="slotgrp">' + g.items.map(function (s) {
-          var d = toD(s.start), both = s.docs.length > 1, n = both ? 'Either doctor' : (DOCNAME[s.docs[0]] || '');
+          var d = toD(s.start), both = s.docs.length > 1, n = both ? '' : (DOCNAME[s.docs[0]] || '');
           var dl = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-          return '<button type="button" class="slot" data-go="book" data-doc="' + (both ? 'any' : s.docs[0]) + '" aria-label="Book ' + fmtTime(d) + ' on ' + dl + ' with ' + (both ? 'either doctor' : n) + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
+          return '<button type="button" class="slot" data-go="book" data-doc="' + (both ? 'any' : s.docs[0]) + '" aria-label="Book ' + fmtTime(d) + ' on ' + dl + ' with ' + (both ? 'either doctor' : n) + '">' + fmtTime(d) + (n ? '<small>' + n + '</small>' : '') + '</button>';
         }).join('') + '</div>';
       }).join('');
     } else {

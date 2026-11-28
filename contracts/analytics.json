@@ -1,0 +1,14 @@
+{
+  "provider": "PostHog (EU cloud)",
+  "posthog_token": "phc_yo3NQum3MRvtrz2aAM5ndAijGXbTyPbbVw8fDLi2EtQm",
+  "posthog_host": "https://eu.i.posthog.com",
+  "sdk": "/vendor/posthog-1.455.4.js",
+  "hosts": ["tindra-web-6z0.pages.dev", "tindrahealth.co.uk", "www.tindrahealth.co.uk"],
+  "rules": [
+    "No cookies or storage: cookieless mode, IP addresses dropped by the project.",
+    "No session recording, no surveys, no identify calls.",
+    "Clicks keep no text and no attributes, so a tap never says which service or peel was chosen.",
+    "Booking events carry the step number only, never the reason, length, treatment or doctor.",
+    "The public project token is safe in the page. Change the project in PostHog, not here."
+  ]
+}
