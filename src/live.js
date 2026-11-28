@@ -133,10 +133,14 @@
       if (box) box.innerHTML = '<a class="slot more" href="#book">See times and book</a>';
     }
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (!b) return; if (b.dataset.doc) { S.doctor = b.dataset.doc; S.prefDoctor = b.dataset.doc === 'any' ? null : b.dataset.doc; } location.hash = 'book'; });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (!b) return; if (b.dataset.doc) { S.doctor = b.dataset.doc; S.prefDoctor = b.dataset.doc === 'any' ? null : b.dataset.doc; } S.wantTime = (b.getAttribute('aria-label') || '').replace(/^Book /, '').replace(/ with either doctor$/, ''); location.hash = 'book'; });
   var origPaint = T.paint;
   if (typeof origPaint === 'function') T.paint = function () { var r = origPaint.apply(this, arguments); applyNext(); return r; };
   window.addEventListener('hashchange', function () { setTimeout(applyNext, 0); });
+  /* A time tapped on the home page cannot be passed to Semble, so step 3 reminds them which one. */
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#book"],[data-reason],[data-treat],[data-preset]'); if (a && !a.closest('.slot,#v-book,#v-book-details,#v-book-time')) S.wantTime = null; }, true);
+  function wantNote() { var n = document.getElementById('wantNote'); if (!n) return; var on = location.hash === '#book-time' && S.wantTime; n.hidden = !on; if (on) n.textContent = 'You chose ' + S.wantTime + '. Pick it again below to book it.'; }
+  window.addEventListener('hashchange', function () { setTimeout(wantNote, 0); }); wantNote();
   applyNext();
   if (C.nextSlotsUrl) {
     fetch(C.nextSlotsUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { NEXT = j; ((j && j.slots) || []).forEach(function (x) { if (x.doctorId) DOCID[x.doctor] = x.doctorId; }); applyNext(); }).catch(function () {});
