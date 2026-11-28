@@ -30,7 +30,9 @@
     },
     "ico": "TO CONFIRM",
     "adults_only": true,
-    "company_number": "17406756"
+    "company_number": "17406756",
+    "site_url": "https://tindra-web-6z0.pages.dev",
+    "site_url_note": "Switch to https://tindrahealth.co.uk when the domain points at Cloudflare Pages. Canonical links, sitemap and robots use this."
   },
   "doctors": [
     {
