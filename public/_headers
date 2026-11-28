@@ -2,4 +2,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: payment=(self "https://online-booking.semble.io"), camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: frame-src https://online-booking.semble.io; frame-ancestors 'none'
+  Content-Security-Policy: frame-src https://online-booking.semble.io https://www.openstreetmap.org; frame-ancestors 'none'
