@@ -1,0 +1,211 @@
+{
+  "iframe_base": "https://online-booking.semble.io/?token=",
+  "allowed_origin": "https://online-booking.semble.io",
+  "tick_boxes": [
+    "I understand TINDRA is not an emergency service. In an emergency I'll call 999.",
+    "I've read the booking terms, including the 24 hour cancellation policy."
+  ],
+  "forms": [
+    {
+      "key": "gp30-clinic-tt",
+      "semble_form_name": "Web GP appointment, 30 minutes in clinic, Dr Tatiana Tuyindi",
+      "appointment_type": "GP appointment, 30 minutes, in clinic",
+      "price": 95,
+      "doctor": "tt",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp30-clinic-tt",
+      "flag": null
+    },
+    {
+      "key": "gp30-clinic-ps",
+      "semble_form_name": "Web GP appointment, 30 minutes in clinic, Dr Preshgena Sekaran",
+      "appointment_type": "GP appointment, 30 minutes, in clinic",
+      "price": 95,
+      "doctor": "ps",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp30-clinic-ps",
+      "flag": null
+    },
+    {
+      "key": "gp30-clinic-any",
+      "semble_form_name": "Web GP appointment, 30 minutes in clinic, First available",
+      "appointment_type": "GP appointment, 30 minutes, in clinic",
+      "price": 95,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp30-clinic-any",
+      "flag": null
+    },
+    {
+      "key": "gp30-video-tt",
+      "semble_form_name": "Web GP appointment, 30 minutes by video, Dr Tatiana Tuyindi",
+      "appointment_type": "GP appointment, 30 minutes, by video",
+      "price": 95,
+      "doctor": "tt",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp30-video-tt",
+      "flag": null
+    },
+    {
+      "key": "gp30-video-ps",
+      "semble_form_name": "Web GP appointment, 30 minutes by video, Dr Preshgena Sekaran",
+      "appointment_type": "GP appointment, 30 minutes, by video",
+      "price": 95,
+      "doctor": "ps",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp30-video-ps",
+      "flag": null
+    },
+    {
+      "key": "gp30-video-any",
+      "semble_form_name": "Web GP appointment, 30 minutes by video, First available",
+      "appointment_type": "GP appointment, 30 minutes, by video",
+      "price": 95,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp30-video-any",
+      "flag": null
+    },
+    {
+      "key": "gp60-clinic-tt",
+      "semble_form_name": "Web GP appointment, 60 minutes in clinic, Dr Tatiana Tuyindi",
+      "appointment_type": "GP appointment, 60 minutes, in clinic",
+      "price": 175,
+      "doctor": "tt",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp60-clinic-tt",
+      "flag": null
+    },
+    {
+      "key": "gp60-clinic-ps",
+      "semble_form_name": "Web GP appointment, 60 minutes in clinic, Dr Preshgena Sekaran",
+      "appointment_type": "GP appointment, 60 minutes, in clinic",
+      "price": 175,
+      "doctor": "ps",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp60-clinic-ps",
+      "flag": null
+    },
+    {
+      "key": "gp60-clinic-any",
+      "semble_form_name": "Web GP appointment, 60 minutes in clinic, First available",
+      "appointment_type": "GP appointment, 60 minutes, in clinic",
+      "price": 175,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp60-clinic-any",
+      "flag": null
+    },
+    {
+      "key": "gp60-video-tt",
+      "semble_form_name": "Web GP appointment, 60 minutes by video, Dr Tatiana Tuyindi",
+      "appointment_type": "GP appointment, 60 minutes, by video",
+      "price": 175,
+      "doctor": "tt",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp60-video-tt",
+      "flag": null
+    },
+    {
+      "key": "gp60-video-ps",
+      "semble_form_name": "Web GP appointment, 60 minutes by video, Dr Preshgena Sekaran",
+      "appointment_type": "GP appointment, 60 minutes, by video",
+      "price": 175,
+      "doctor": "ps",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp60-video-ps",
+      "flag": null
+    },
+    {
+      "key": "gp60-video-any",
+      "semble_form_name": "Web GP appointment, 60 minutes by video, First available",
+      "appointment_type": "GP appointment, 60 minutes, by video",
+      "price": 175,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=gp60-video-any",
+      "flag": null
+    },
+    {
+      "key": "skin-tt",
+      "semble_form_name": "Web Skin consultation, Dr Tatiana Tuyindi",
+      "appointment_type": "Skin consultation and treatment plan, in clinic",
+      "price": 125,
+      "doctor": "tt",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=skin-tt",
+      "flag": null
+    },
+    {
+      "key": "skin-ps",
+      "semble_form_name": "Web Skin consultation, Dr Preshgena Sekaran",
+      "appointment_type": "Skin consultation and treatment plan, in clinic",
+      "price": 125,
+      "doctor": "ps",
+      "specific_clinician": true,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=skin-ps",
+      "flag": null
+    },
+    {
+      "key": "skin-any",
+      "semble_form_name": "Web Skin consultation, First available",
+      "appointment_type": "Skin consultation and treatment plan, in clinic",
+      "price": 125,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=skin-any",
+      "flag": null
+    },
+    {
+      "key": "peel-perfect",
+      "semble_form_name": "Web The Perfect Peel, in clinic",
+      "appointment_type": "The Perfect Peel, in clinic",
+      "price": 225,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=peel-perfect",
+      "flag": null,
+      "note": "Dr Tuyindi linked in Semble; not named on the site"
+    },
+    {
+      "key": "peel-obagi",
+      "semble_form_name": "Web Obagi Blue Peel Radiance, in clinic",
+      "appointment_type": "Obagi Blue Peel Radiance, in clinic",
+      "price": 135,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=peel-obagi",
+      "flag": null,
+      "note": "Dr Tuyindi linked in Semble; not named on the site"
+    },
+    {
+      "key": "peel-neostrata",
+      "semble_form_name": "Web Neostrata Peel, in clinic",
+      "appointment_type": "Neostrata Peel, in clinic",
+      "price": 95,
+      "doctor": "any",
+      "specific_clinician": false,
+      "token": "",
+      "redirect": "https://tindrahealth.co.uk/booked?f=peel-neostrata",
+      "flag": null,
+      "note": "Dr Tuyindi linked in Semble; not named on the site"
+    }
+  ]
+}

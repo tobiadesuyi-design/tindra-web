@@ -1,0 +1,157 @@
+{
+  "practice": {
+    "name": "TINDRA Private GP",
+    "legal_name": "Dr Tuyindi Dr Sekaran Ltd (trading as TINDRA)",
+    "domain": "tindrahealth.co.uk",
+    "phone": "01708 946 095",
+    "email": "hello@tindrahealth.co.uk",
+    "address": [
+      "Westland Medical Centre",
+      "Westland Avenue",
+      "Hornchurch",
+      "RM11 3SD"
+    ],
+    "hours": {
+      "mon_fri": "8am to 8pm",
+      "sat": "9am to 1pm",
+      "sun": "closed"
+    },
+    "parking": "Free, on site",
+    "access": "Step-free",
+    "cqc": {
+      "basis": "Appointments provided under Westland Medical Centre's CQC registration",
+      "provider": "Essex Medicare LLP (also known as Westland Medical Centre)",
+      "provider_id": "1-1273817044",
+      "location_id": "1-1400152028",
+      "url": "https://www.cqc.org.uk/location/1-1400152028",
+      "status": "TO CONFIRM with Westland: this is the registration TINDRA works under, with a written agreement"
+    },
+    "ico": "TO CONFIRM",
+    "adults_only": true,
+    "company_number": "17406756"
+  },
+  "doctors": [
+    {
+      "id": "tt",
+      "name": "Dr Tatiana Tuyindi",
+      "short": "Dr Tuyindi",
+      "role": "GP",
+      "gmc": "7493538",
+      "photo": "public/img/dr-tuyindi.jpg",
+      "semble_user_id": "TO CONFIRM"
+    },
+    {
+      "id": "ps",
+      "name": "Dr Preshgena Sekaran",
+      "short": "Dr Sekaran",
+      "known_as": "Presh",
+      "role": "GP",
+      "gmc": "7561266",
+      "photo": "public/img/dr-sekaran.jpg",
+      "semble_user_id": "TO CONFIRM"
+    }
+  ],
+  "doctor_order": "random per session; never fixed",
+  "prices": {
+    "gp30": {
+      "label": "30 minutes",
+      "price": 95,
+      "note": "One main concern, or a follow-up"
+    },
+    "gp60": {
+      "label": "60 minutes",
+      "price": 175,
+      "note": "Several concerns, or more time to talk"
+    },
+    "skin": {
+      "label": "Skin consultation and treatment plan",
+      "price": 125
+    },
+    "peel_perfect": {
+      "label": "The Perfect Peel",
+      "price": 225,
+      "bookable_online": true,
+      "minutes": "TO CONFIRM",
+      "course_of_three": 600
+    },
+    "peel_obagi": {
+      "label": "Obagi Blue Peel Radiance",
+      "price": 135,
+      "bookable_online": true,
+      "minutes": "TO CONFIRM",
+      "course_of_three": 360
+    },
+    "peel_neostrata": {
+      "label": "Neostrata Peel",
+      "price": 95,
+      "bookable_online": true,
+      "minutes": "TO CONFIRM",
+      "course_of_three": 255
+    },
+    "blood_tests": "GP appointment \u00a395, tests priced per test and agreed first",
+    "sexual_health": "From \u00a395",
+    "health_checks": "60 minutes, \u00a3175",
+    "peel_courses_note": "Course of three is sold at the first skin check, in clinic, not online",
+    "status": "SIGNED OFF 28 Nov"
+  },
+  "flags": {
+    "next_slots": true
+  },
+  "cancellation": "See docs/booking-terms.md",
+  "photo_note": "Final headshots: both 960x1200, same eye line, face size, light and background. Each doctor approves her own photo before launch.",
+  "other_fees": {
+    "status": "SIGNED OFF 28 Nov",
+    "items": [
+      [
+        "Fit note, written at your appointment",
+        20
+      ],
+      [
+        "Letter or certificate of fact, no examination",
+        40
+      ],
+      [
+        "Repeat private prescription, for a medicine your TINDRA GP already prescribes",
+        20
+      ],
+      [
+        "Insurance claim form",
+        45
+      ],
+      [
+        "Medical report with examination",
+        "from 150"
+      ]
+    ],
+    "included": "Prescription written at the appointment"
+  },
+  "reviews": {
+    "google_review_link": "TO CONFIRM from the Business Profile",
+    "home_section": "only when 5 or more real reviews"
+  },
+  "hours": {
+    "status": "PLACEHOLDER, made up 28 Nov, owners to confirm",
+    "tue": {
+      "open": "09:00",
+      "close": "17:00",
+      "doctor": "ps"
+    },
+    "thu": {
+      "open": "12:00",
+      "close": "20:00",
+      "doctor": "tt"
+    },
+    "sat": {
+      "open": "09:00",
+      "close": "13:00",
+      "doctor": "both"
+    },
+    "closed": [
+      "mon",
+      "wed",
+      "fri",
+      "sun"
+    ]
+  },
+  "other_fees_status": "SIGNED OFF 28 Nov"
+}

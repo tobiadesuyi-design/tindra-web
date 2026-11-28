@@ -1,0 +1,122 @@
+/* TINDRA live layer.
+   Turns the prototype's simulated booking step into Semble's real booking form,
+   fills "next available" from the next-slots function, and posts the contact form.
+   Config comes from window.TINDRA_CONFIG, written at build time by scripts/build.mjs. */
+(function () {
+  'use strict';
+  var C = window.TINDRA_CONFIG || { forms: {}, iframeBase: '', allowedOrigin: '' };
+  var T = window.TINDRA;
+  if (!T) return;
+  var S = T.S;
+  var PHONE = '01708 946 095';
+
+  function $(q, r) { return (r || document).querySelector(q); }
+  function track(step) {
+    try { if (window.plausible) window.plausible('booking_step', { props: { step: step, form: currentKey() || 'none' } }); } catch (e) {}
+  }
+
+  /* Which Semble form fits what the patient chose on step 1 */
+  var PEEL = { 'The Perfect Peel': 'peel-perfect', 'Obagi Blue Peel Radiance': 'peel-obagi', 'Neostrata Peel': 'peel-neostrata' };
+  function currentKey() {
+    var doc = S.doctor === 'tt' || S.doctor === 'ps' ? S.doctor : 'any';
+    if (S.reason === 'peel') return (S.treat && PEEL[S.treat.n]) || null;
+    if (S.reason === 'skin') return 'skin-' + doc;
+    var len = S.length === '60' ? '60' : '30';
+    var fmt = S.format === 'remote' ? 'video' : 'clinic';
+    return 'gp' + len + '-' + fmt + '-' + doc;
+  }
+
+  /* Step 2: swap the simulated day and time picker for Semble's form */
+  var panel = $('#sReady');
+  var frameWrap, timer;
+  function hideSim() {
+    if (!panel) return;
+    ['#days', '#times', '#payBtn'].forEach(function (q) {
+      var el = $(q, panel); if (!el) return;
+      var sec = el.closest('section') || el; sec.hidden = true;
+    });
+    var cks = $('#c-emerg', panel); if (cks) { var s = cks.closest('section'); if (s) s.hidden = true; }
+    var fine = panel.querySelector('.tiny'); if (fine && /prototype/i.test(fine.textContent)) fine.hidden = true;
+  }
+  function showFrame() {
+    if (!panel) return;
+    hideSim();
+    if (!frameWrap) { frameWrap = document.createElement('section'); frameWrap.className = 'semble'; panel.appendChild(frameWrap); }
+    var key = currentKey(), token = key && C.forms[key];
+    clearTimeout(timer);
+    if (!token) {
+      frameWrap.innerHTML = '<p class="field-note">Online booking for this appointment opens soon. Call us on <a href="tel:01708946095">' + PHONE + '</a> and we will book you in.</p>';
+      return;
+    }
+    if (frameWrap.dataset.key === key) return;
+    frameWrap.dataset.key = key;
+    frameWrap.innerHTML = '<p class="field-note" data-loading>Loading secure booking…</p>';
+    var f = document.createElement('iframe');
+    f.src = C.iframeBase + encodeURIComponent(token);
+    f.title = 'Secure booking and payment';
+    f.setAttribute('allow', 'payment');
+    f.style.cssText = 'width:100%;border:0;min-height:' + (innerWidth < 700 ? 1200 : 960) + 'px';
+    f.onload = function () { clearTimeout(timer); var l = $('[data-loading]', frameWrap); if (l) l.remove(); };
+    timer = setTimeout(function () {
+      var l = $('[data-loading]', frameWrap);
+      if (l) l.innerHTML = 'Booking is taking a while to load. Call us on <a href="tel:01708946095">' + PHONE + '</a>.';
+    }, 12000);
+    frameWrap.appendChild(f);
+    track('frame');
+  }
+  var orig = T.renderSemble;
+  T.renderSemble = function () { orig.apply(this, arguments); showFrame(); };
+  window.addEventListener('hashchange', function () { if (location.hash === '#book-time') setTimeout(showFrame, 0); });
+  if (location.hash === '#book-time') setTimeout(showFrame, 0);
+
+  /* Messages from Semble's form */
+  window.addEventListener('message', function (e) {
+    if (e.origin !== C.allowedOrigin) return;
+    var d = e.data || {}; var st = d.bookingStatus || (d.data && d.data.bookingStatus);
+    if (!st) return;
+    track(st);
+    if (st === 'booked') {
+      try { sessionStorage.setItem('tindra.booked', JSON.stringify({ start: d.bookingStart || (d.data && d.data.bookingStart) || null, doctor: S.doctor })); } catch (x) {}
+      location.hash = 'booked';
+    }
+  });
+
+  /* Semble's redirect lands on /booked?f=key, sometimes inside the frame */
+  if (location.pathname.replace(/\/$/, '') === '/booked') {
+    if (window.top !== window.self) { try { window.top.location.href = location.href; } catch (x) {} }
+    else { history.replaceState(null, '', '/#booked'); T.show(); }
+  }
+
+  /* Next available, from the next-slots function */
+  if (C.nextSlotsUrl) {
+    fetch(C.nextSlotsUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.slots || !j.slots.length) return;
+      var d = new Date(j.slots[0].start);
+      var long = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
+      var short = d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Europe/London' });
+      document.querySelectorAll('[data-next-long]').forEach(function (e) { e.textContent = long; });
+      document.querySelectorAll('[data-next-short]').forEach(function (e) { e.textContent = short; });
+    }).catch(function () {});
+  }
+
+  /* Contact form */
+  var enq = $('[data-enq]');
+  if (enq && C.contactUrl) {
+    enq.addEventListener('submit', function (e) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var c = v('enq-contact');
+      var body = { name: v('enq-name'), message: v('enq-msg'), topic: 'other' };
+      if (c.indexOf('@') > 0) body.email = c; else body.phone = c;
+      var btn = enq.querySelector('[type=submit]'); if (btn) btn.disabled = true;
+      fetch(C.contactUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) {
+          var msg = r.ok ? 'Thank you. We will reply within one working day.' : 'That did not send. Please call ' + PHONE + '.';
+          var p = document.createElement('p'); p.className = 'field-note'; p.setAttribute('role', 'status'); p.textContent = msg; enq.appendChild(p);
+          if (r.ok) enq.reset();
+        })
+        .catch(function () { var p = document.createElement('p'); p.className = 'field-note'; p.setAttribute('role', 'status'); p.textContent = 'That did not send. Please call ' + PHONE + '.'; enq.appendChild(p); })
+        .finally(function () { if (btn) btn.disabled = false; });
+    }, true);
+  }
+})();

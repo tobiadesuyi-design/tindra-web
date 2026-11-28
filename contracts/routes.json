@@ -1,0 +1,146 @@
+[
+  {
+    "id": "H1",
+    "path": "/",
+    "prototype_view": "home",
+    "title": "Home"
+  },
+  {
+    "id": "G1",
+    "path": "/private-gp",
+    "prototype_view": "private-gp",
+    "title": "GP appointments"
+  },
+  {
+    "id": "K1",
+    "path": "/skin",
+    "prototype_view": "skin-care",
+    "title": "Skin"
+  },
+  {
+    "id": "K2",
+    "path": "/skin/conditions",
+    "prototype_view": "skin",
+    "title": "Skin conditions"
+  },
+  {
+    "id": "K3",
+    "path": "/skin/peels",
+    "prototype_view": "skin-treatments",
+    "title": "Skin peels"
+  },
+  {
+    "id": "O1",
+    "path": "/womens-health",
+    "prototype_view": "womens-health",
+    "title": "Women's health and menopause"
+  },
+  {
+    "id": "O2",
+    "path": "/mens-health",
+    "prototype_view": "mens-health",
+    "title": "Men's health"
+  },
+  {
+    "id": "O3",
+    "path": "/health-checks",
+    "prototype_view": "health-checks",
+    "title": "Health checks"
+  },
+  {
+    "id": "O4",
+    "path": "/blood-tests",
+    "prototype_view": "blood-tests",
+    "title": "Blood tests"
+  },
+  {
+    "id": "O5",
+    "path": "/sexual-health",
+    "prototype_view": "sexual-health",
+    "title": "Sexual health"
+  },
+  {
+    "id": "P1",
+    "path": "/patients",
+    "prototype_view": "patients",
+    "title": "For our patients"
+  },
+  {
+    "id": "P2",
+    "path": "(Semble)",
+    "prototype_view": "manage",
+    "title": "Your booking, Semble owned"
+  },
+  {
+    "id": "P3",
+    "path": "(Semble)",
+    "prototype_view": "health-form",
+    "title": "Before you come, Semble questionnaire"
+  },
+  {
+    "id": "C1",
+    "path": "/contact",
+    "prototype_view": "contact",
+    "title": "Contact us"
+  },
+  {
+    "id": "C2",
+    "path": "/urgent-care",
+    "prototype_view": "urgent-care",
+    "title": "Urgent and emergency care"
+  },
+  {
+    "id": "L1",
+    "path": "/privacy",
+    "prototype_view": "privacy",
+    "title": "Privacy notice"
+  },
+  {
+    "id": "L2",
+    "path": "/booking-terms",
+    "prototype_view": "booking-terms",
+    "title": "Booking terms"
+  },
+  {
+    "id": "L3",
+    "path": "/complaints",
+    "prototype_view": "complaints",
+    "title": "Feedback and complaints"
+  },
+  {
+    "id": "L4",
+    "path": "/accessibility",
+    "prototype_view": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "id": "L5",
+    "path": "/cookies",
+    "prototype_view": "cookies",
+    "title": "Cookies"
+  },
+  {
+    "id": "B1",
+    "path": "/book",
+    "prototype_view": "book",
+    "title": "What can we help with?"
+  },
+  {
+    "id": "B2",
+    "path": "/book/details",
+    "prototype_view": "book-details",
+    "title": "Your appointment details"
+  },
+  {
+    "id": "B3",
+    "path": "/book/time",
+    "prototype_view": "book-time",
+    "title": "Choose your doctor and time"
+  },
+  {
+    "id": "B4",
+    "path": "/booked",
+    "prototype_view": "booked",
+    "title": "You're booked"
+  }
+]

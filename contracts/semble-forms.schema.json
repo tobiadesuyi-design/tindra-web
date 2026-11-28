@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "iframe_base",
+    "allowed_origin",
+    "forms"
+  ],
+  "properties": {
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "appointment_type",
+          "price",
+          "doctor",
+          "specific_clinician",
+          "token",
+          "redirect"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "price": {
+            "type": "integer"
+          },
+          "doctor": {
+            "enum": [
+              "tt",
+              "ps",
+              "any"
+            ]
+          },
+          "specific_clinician": {
+            "type": "boolean"
+          },
+          "token": {
+            "type": "string"
+          },
+          "redirect": {
+            "type": "string",
+            "pattern": "^https://tindrahealth\\.co\\.uk/booked\\?f="
+          },
+          "flag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

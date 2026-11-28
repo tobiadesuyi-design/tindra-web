@@ -1,0 +1,10 @@
+{
+  "name": "tindra-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "bash scripts/check.sh"
+  },
+  "engines": { "node": ">=20" }
+}

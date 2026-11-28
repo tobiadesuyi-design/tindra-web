@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tindrahealth.co.uk/sitemap.xml
