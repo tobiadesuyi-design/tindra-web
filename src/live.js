@@ -87,16 +87,39 @@
     else { history.replaceState(null, '', '/#booked'); T.show(); }
   }
 
-  /* Next available, from the next-slots function */
+  /* Next available. Real times from /api/next-slots; until Semble answers, no invented times. */
+  var NEXT = null;
+  var DOCNAME = { ps: 'Dr Sekaran', tt: 'Dr Tuyindi' };
+  function fmtTime(d) {
+    var h = d.toLocaleString('en-GB', { hour: 'numeric', hour12: true, timeZone: 'Europe/London' }).replace(' ', '');
+    var m = d.toLocaleString('en-GB', { minute: '2-digit', timeZone: 'Europe/London' });
+    if (m.length < 2) m = '0' + m;
+    return h.replace(/(am|pm)$/, '.' + m + '$1');
+  }
+  function applyNext() {
+    var box = $('#heroSlots'), long = document.querySelectorAll('[data-next-long]'), short = document.querySelectorAll('[data-next-short]');
+    if (NEXT && NEXT.slots && NEXT.slots.length) {
+      var first = new Date(NEXT.slots[0].start);
+      var dayLong = first.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
+      var dayShort = first.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Europe/London' });
+      long.forEach(function (e) { e.textContent = dayLong; });
+      short.forEach(function (e) { e.textContent = dayShort; });
+      if (box) box.innerHTML = NEXT.slots.map(function (s) {
+        var d = new Date(s.start), n = DOCNAME[s.doctor] || '';
+        return '<a class="slot" href="#book" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></a>';
+      }).join('') + '<a class="slot more" href="#book">More times</a>';
+    } else {
+      long.forEach(function (e) { e.textContent = 'Tuesday, Thursday and Saturday'; });
+      short.forEach(function (e) { e.textContent = 'Tue, Thu, Sat'; });
+      if (box) box.innerHTML = '<a class="slot more" href="#book">See times and book</a>';
+    }
+  }
+  var origPaint = T.paint;
+  if (typeof origPaint === 'function') T.paint = function () { var r = origPaint.apply(this, arguments); applyNext(); return r; };
+  window.addEventListener('hashchange', function () { setTimeout(applyNext, 0); });
+  applyNext();
   if (C.nextSlotsUrl) {
-    fetch(C.nextSlotsUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j || !j.slots || !j.slots.length) return;
-      var d = new Date(j.slots[0].start);
-      var long = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
-      var short = d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Europe/London' });
-      document.querySelectorAll('[data-next-long]').forEach(function (e) { e.textContent = long; });
-      document.querySelectorAll('[data-next-short]').forEach(function (e) { e.textContent = short; });
-    }).catch(function () {});
+    fetch(C.nextSlotsUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { NEXT = j; applyNext(); }).catch(function () {});
   }
 
   /* Contact form */
