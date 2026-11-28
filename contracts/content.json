@@ -12,9 +12,11 @@
       "RM11 3SD"
     ],
     "hours": {
-      "mon_fri": "8am to 8pm",
+      "tue": "9am to 5pm",
+      "thu": "12pm to 8pm",
       "sat": "9am to 1pm",
-      "sun": "closed"
+      "other_days": "closed",
+      "status": "PLACEHOLDER, owners to confirm"
     },
     "parking": "Free, on site",
     "access": "Step-free",
