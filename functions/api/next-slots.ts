@@ -25,7 +25,7 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
     headers: { 'content-type': 'application/json', 'x-token': env('SEMBLE_API_KEY') },
     body: JSON.stringify({ query: QUERY, variables: { userIds: Object.keys(ids), dateRange: { start: now.toISOString(), end: end.toISOString() } } }),
   });
-  if (!r.ok) throw new Error(`semble ${r.status}`);
+  if (!r.ok) throw new Error(`semble ${r.status} ` + (await r.text()).slice(0, 500));
   const j = await r.json();
   if (j.errors) throw new Error('semble: ' + j.errors.map((e: { message: string }) => e.message).join('; '));
   const min = now.getTime() + 2 * 36e5;
