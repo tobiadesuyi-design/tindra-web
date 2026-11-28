@@ -12,7 +12,7 @@ const headers = { 'content-type': 'application/json', 'cache-control': 'public, 
 
 const QUERY = `query Slots($userIds: [String], $dateRange: AvailabilitySlotsDateRange!) {
   availabilitySlots(userIds: $userIds, dateRange: $dateRange) {
-    data { startLocal user { id } }
+    data { startLocal endLocal user { id } }
   }
 }`;
 
@@ -31,10 +31,18 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
   // Semble gives clinic local time (Europe/London). Keep it local; the site shows it as is.
   const minLocal = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .format(new Date(now.getTime() + 2 * 36e5)).replace(' ', 'T');
-  const all: Slot[] = (j?.data?.availabilitySlots?.data ?? [])
-    .filter((s: { startLocal: string; user?: { id: string } }) => s.user && ids[s.user.id] && s.startLocal.slice(0, 16) >= minLocal)
-    .map((s: { startLocal: string; user: { id: string } }) => ({ start: s.startLocal.slice(0, 16), doctor: ids[s.user.id] }))
-    .sort((a: Slot, b: Slot) => a.start.localeCompare(b.start));
+  // Slots come back as open blocks (e.g. 09:00 to 13:00); split them into 30 minute start times.
+  const add30 = (s: string) => { const d = new Date(s + ':00Z'); d.setUTCMinutes(d.getUTCMinutes() + 30); return d.toISOString().slice(0, 16); };
+  const all: Slot[] = [];
+  for (const s of (j?.data?.availabilitySlots?.data ?? []) as { startLocal: string; endLocal: string; user?: { id: string } }[]) {
+    if (!s.user || !ids[s.user.id]) continue;
+    const endAt = (s.endLocal || s.startLocal).slice(0, 16);
+    for (let t = s.startLocal.slice(0, 16); add30(t) <= endAt || t === s.startLocal.slice(0, 16) && endAt === t; t = add30(t)) {
+      if (t >= minLocal) all.push({ start: t, doctor: ids[s.user.id] });
+      if (all.length > 400) break;
+    }
+  }
+  all.sort((a, b) => a.start.localeCompare(b.start));
   if (!all.length) return { date: null, slots: [] };
   const date = all[0].start.slice(0, 10);
   const day = all.filter((s) => s.start.startsWith(date));
