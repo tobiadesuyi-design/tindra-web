@@ -45,18 +45,20 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
   all.sort((a, b) => a.start.localeCompare(b.start));
   if (!all.length) return { date: null, slots: [] };
   const date = all[0].start.slice(0, 10);
-  // Up to 6 times over the first 3 days with availability, alternating doctors within each day, Dr Sekaran first.
+  // Up to 6 distinct times over the first 3 days with availability (at most 4 a day).
+  // Every doctor free at a chosen time is included, so the site can say who is free.
   const days = [...new Set(all.map((s) => s.start.slice(0, 10)))].slice(0, 3);
   const out: Slot[] = [];
+  let times = 0;
   for (const d of days) {
     const day = all.filter((s) => s.start.startsWith(d));
-    const ps = day.filter((s) => s.doctor === 'ps'), tt = day.filter((s) => s.doctor === 'tt');
-    let n = 0;
-    while (out.length < 6 && n < 4 && (ps.length || tt.length)) {
-      if (ps.length) { out.push(ps.shift()!); n++; }
-      if (out.length < 6 && n < 4 && tt.length) { out.push(tt.shift()!); n++; }
+    const distinct = [...new Set(day.map((s) => s.start))].slice(0, 4);
+    for (const t of distinct) {
+      if (times >= 6) break;
+      out.push(...day.filter((s) => s.start === t).sort((x, y) => (x.doctor === 'ps' ? -1 : 1)));
+      times++;
     }
-    if (out.length >= 6) break;
+    if (times >= 6) break;
   }
   return { date, slots: out.sort((a, b) => a.start.localeCompare(b.start)) };
 }

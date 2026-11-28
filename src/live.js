@@ -110,16 +110,21 @@
       long.forEach(function (e) { e.textContent = dayLong; });
       short.forEach(function (e) { e.textContent = dayShort; });
       var groups = [];
-      NEXT.slots.forEach(function (s) { var k = s.start.slice(0, 10); var g = groups[groups.length - 1]; if (!g || g.k !== k) { g = { k: k, items: [] }; groups.push(g); } g.items.push(s); });
+      NEXT.slots.forEach(function (s) {
+        var k = s.start.slice(0, 10); var g = groups[groups.length - 1];
+        if (!g || g.k !== k) { g = { k: k, items: [] }; groups.push(g); }
+        var t = g.items.filter(function (x) { return x.start === s.start; })[0];
+        if (t) { if (t.docs.indexOf(s.doctor) < 0) t.docs.push(s.doctor); } else g.items.push({ start: s.start, docs: [s.doctor] });
+      });
       var first = true;
       if (box) box.innerHTML = groups.map(function (g) {
         var dd = toD(g.items[0].start);
         var head = first ? '' : '<p class="slotday">' + dd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) + '</p>';
         first = false;
         return head + '<div class="slotgrp">' + g.items.map(function (s) {
-          var d = toD(s.start), n = DOCNAME[s.doctor] || '';
+          var d = toD(s.start), both = s.docs.length > 1, n = both ? 'Either doctor' : (DOCNAME[s.docs[0]] || '');
           var dl = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-          return '<button type="button" class="slot" data-go="book" data-doc="' + s.doctor + '" aria-label="Book ' + fmtTime(d) + ' on ' + dl + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
+          return '<button type="button" class="slot" data-go="book" data-doc="' + (both ? 'any' : s.docs[0]) + '" aria-label="Book ' + fmtTime(d) + ' on ' + dl + ' with ' + (both ? 'either doctor' : n) + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
         }).join('') + '</div>';
       }).join('');
     } else {
@@ -128,7 +133,7 @@
       if (box) box.innerHTML = '<a class="slot more" href="#book">See times and book</a>';
     }
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (!b) return; if (b.dataset.doc) { S.doctor = b.dataset.doc; S.prefDoctor = b.dataset.doc; } location.hash = 'book'; });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (!b) return; if (b.dataset.doc) { S.doctor = b.dataset.doc; S.prefDoctor = b.dataset.doc === 'any' ? null : b.dataset.doc; } location.hash = 'book'; });
   var origPaint = T.paint;
   if (typeof origPaint === 'function') T.paint = function () { var r = origPaint.apply(this, arguments); applyNext(); return r; };
   window.addEventListener('hashchange', function () { setTimeout(applyNext, 0); });
