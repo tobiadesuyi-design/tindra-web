@@ -41,6 +41,8 @@
   }
   function showFrame() {
     if (!panel) return;
+    var tt = document.getElementById('timeTitle');
+    if (tt) tt.textContent = DOCNAME[S.doctor] ? 'Choose a time with ' + DOCNAME[S.doctor] : 'Choose your doctor and time';
     hideSim();
     if (!frameWrap) { frameWrap = document.createElement('section'); frameWrap.className = 'semble'; panel.appendChild(frameWrap); }
     var key = currentKey(), token = key && C.forms[key];
