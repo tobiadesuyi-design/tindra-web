@@ -1650,6 +1650,10 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
 .course b{color:var(--ink);font-weight:600}
 
 /* v54 lighter home and GP page */
+.n2hrs{margin:18px 0 0;border-top:1px solid var(--line)}
+.n2hrs div{display:grid;grid-template-columns:7.5em 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.n2hrs dt{font-weight:600}.n2hrs dd{margin:0;color:var(--ink-2)}
+
 .n2band .h2{margin:0}
 .n2sand{background:var(--surface)}
 .n2split{display:grid;gap:40px}
@@ -1797,12 +1801,13 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
 
   <section class="band n2band" id="help-sec">
     <div class="wrap">
-      <div class="n2head"><h2 class="h2">What we see</h2><p class="n2fine">Not sure? Book a GP appointment and we’ll take it from there.</p></div>
+      <div class="n2head"><h2 class="h2">What we see</h2></div>
       <div class="n2svc">
         <a href="#private-gp"><span><b>Private GP</b><small>30 or 60 minutes, clinic or video</small></span><em>From £95</em></a>
         <a href="#skin-care"><span><b>Skin</b><small>Acne, eczema, peels</small></span><em>From £125</em></a>
         <a href="#blood-tests"><span><b>Tests and checks</b><small>Bloods, sexual health, health checks</small></span><em>£95 plus tests</em></a>
       </div>
+      <p class="n2fine">Not sure which? <a href="#book">Start with a GP appointment</a>.</p>
       <ul class="n2facts"><li>30 or 60 minutes. Never rushed.</li><li>Prescription written on the day.</li><li>Free to change or cancel up to 24 hours before.</li><li>Pay at your appointment.</li></ul>
     </div>
   </section>
@@ -1812,7 +1817,7 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
       <div>
         <h2 class="h2">Find us</h2>
         <address class="n2addr"><b>Westland Medical Centre</b><br>Westland Avenue, Hornchurch RM11 3SD</address>
-        <div class="n2hours"><div><b>Tue</b><span>9am to 5pm</span><i>Dr Sekaran</i></div><div><b>Thu</b><span>12pm to 8pm</span><i>Dr Tuyindi</i></div><div><b>Sat</b><span>9am to 1pm</span><i>Both doctors</i></div></div>
+        <dl class="n2hrs"><div><dt>Tuesday</dt><dd>9am to 5pm</dd><dd>Dr Sekaran</dd></div><div><dt>Thursday</dt><dd>12pm to 8pm</dd><dd>Dr Tuyindi</dd></div><div><dt>Saturday</dt><dd>9am to 1pm</dd><dd>Both doctors</dd></div></dl>
         <p class="n2fine">Free parking on site. Step-free.</p>
         <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Westland+Medical+Centre+Hornchurch+RM11+3SD" target="_blank" rel="noopener">Directions</a>
       </div>
