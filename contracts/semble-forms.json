@@ -13,9 +13,9 @@
       "price": 95,
       "doctor": "tt",
       "specific_clinician": true,
-      "token": "",
+      "token": "f587d37f0071463996fb0bd2c899e9b64ee3b216",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp30-clinic-tt",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp30-clinic-ps",
@@ -24,7 +24,7 @@
       "price": 95,
       "doctor": "ps",
       "specific_clinician": true,
-      "token": "",
+      "token": "991dd793065c59ecdbf1dcd1e4eed53248a225ad",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp30-clinic-ps",
       "flag": null
     },
@@ -35,7 +35,7 @@
       "price": 95,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "f587d37f0071463996fb0bd2c899e9b64ee3b216",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp30-clinic-any",
       "flag": null
     },
@@ -46,9 +46,9 @@
       "price": 95,
       "doctor": "tt",
       "specific_clinician": true,
-      "token": "",
+      "token": "0db71fdc4e96ba10d4b3529d3b3e21e76dc486cb",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp30-video-tt",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp30-video-ps",
@@ -57,9 +57,9 @@
       "price": 95,
       "doctor": "ps",
       "specific_clinician": true,
-      "token": "",
+      "token": "0db71fdc4e96ba10d4b3529d3b3e21e76dc486cb",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp30-video-ps",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp30-video-any",
@@ -68,7 +68,7 @@
       "price": 95,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "0db71fdc4e96ba10d4b3529d3b3e21e76dc486cb",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp30-video-any",
       "flag": null
     },
@@ -79,9 +79,9 @@
       "price": 175,
       "doctor": "tt",
       "specific_clinician": true,
-      "token": "",
+      "token": "03832f67ffed1e95aa35ea124a1d6b20dd1dd651",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp60-clinic-tt",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp60-clinic-ps",
@@ -90,9 +90,9 @@
       "price": 175,
       "doctor": "ps",
       "specific_clinician": true,
-      "token": "",
+      "token": "03832f67ffed1e95aa35ea124a1d6b20dd1dd651",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp60-clinic-ps",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp60-clinic-any",
@@ -101,7 +101,7 @@
       "price": 175,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "03832f67ffed1e95aa35ea124a1d6b20dd1dd651",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp60-clinic-any",
       "flag": null
     },
@@ -112,9 +112,9 @@
       "price": 175,
       "doctor": "tt",
       "specific_clinician": true,
-      "token": "",
+      "token": "bb8ad5d74a7ab91371063ff7cd66659fb83cf2d8",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp60-video-tt",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp60-video-ps",
@@ -123,9 +123,9 @@
       "price": 175,
       "doctor": "ps",
       "specific_clinician": true,
-      "token": "",
+      "token": "bb8ad5d74a7ab91371063ff7cd66659fb83cf2d8",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp60-video-ps",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "gp60-video-any",
@@ -134,7 +134,7 @@
       "price": 175,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "bb8ad5d74a7ab91371063ff7cd66659fb83cf2d8",
       "redirect": "https://tindrahealth.co.uk/booked?f=gp60-video-any",
       "flag": null
     },
@@ -145,9 +145,9 @@
       "price": 125,
       "doctor": "tt",
       "specific_clinician": true,
-      "token": "",
+      "token": "1c802af389cfea45b59a035b9157169ad596e591",
       "redirect": "https://tindrahealth.co.uk/booked?f=skin-tt",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "skin-ps",
@@ -156,9 +156,9 @@
       "price": 125,
       "doctor": "ps",
       "specific_clinician": true,
-      "token": "",
+      "token": "1c802af389cfea45b59a035b9157169ad596e591",
       "redirect": "https://tindrahealth.co.uk/booked?f=skin-ps",
-      "flag": null
+      "flag": "shares the either-doctor form; patient picks the doctor inside Semble"
     },
     {
       "key": "skin-any",
@@ -167,7 +167,7 @@
       "price": 125,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "1c802af389cfea45b59a035b9157169ad596e591",
       "redirect": "https://tindrahealth.co.uk/booked?f=skin-any",
       "flag": null
     },
@@ -178,7 +178,7 @@
       "price": 225,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "c023e50b0d106cdd3398e6bfffd73419c775a294",
       "redirect": "https://tindrahealth.co.uk/booked?f=peel-perfect",
       "flag": null,
       "note": "Dr Tuyindi linked in Semble; not named on the site"
@@ -190,7 +190,7 @@
       "price": 135,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "a6f2c11d7a2c9dec5d2d9ae73ed01321e151e091",
       "redirect": "https://tindrahealth.co.uk/booked?f=peel-obagi",
       "flag": null,
       "note": "Dr Tuyindi linked in Semble; not named on the site"
@@ -202,7 +202,7 @@
       "price": 95,
       "doctor": "any",
       "specific_clinician": false,
-      "token": "",
+      "token": "f1119ea1143f75aee9c270362dfa1ae680ee654d",
       "redirect": "https://tindrahealth.co.uk/booked?f=peel-neostrata",
       "flag": null,
       "note": "Dr Tuyindi linked in Semble; not named on the site"

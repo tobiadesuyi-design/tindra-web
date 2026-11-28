@@ -147,3 +147,14 @@ For Tatiana or Presh, with Semble admin access. About 45 minutes.
 - `/booked` renders with and without `tindra.booked` in session storage, framed and unframed.
 - `next-slots` returns only `start` and `doctor`; contract test fails on any other field.
 - One real booking per form on the live site before launch, refunded through Semble.
+
+## Live set-up, 28 November
+
+Done in Semble by Claude on 28 November:
+
+- Users: Dr Preshgena Sekaran and Dr Tatiana Tuyindi, Manager and Clinician, minimum patient age 18. Invites sent; slots only show once each accepts. Tobi is Manager, not a clinician.
+- Location: "TINDRA at Westland Medical Centre", Westland Avenue, Hornchurch RM11 3SD, minimum age 18 (was 15 Basil Street).
+- Products: GP 30 and 60 minutes, in clinic and by video (£95, £175); skin consultation (£125, 30 min); The Perfect Peel (£225, 45 min), Obagi Blue Peel Radiance (£135, 30 min), Neostrata Peel (£95, 30 min). Online payment off until Semble Pay is set up; then switch each to pre-payment.
+- Hours (placeholder): Tue Dr Sekaran 9am to 5pm; Thu Dr Tuyindi 12pm to 8pm; Sat both 9am to 1pm. Weekly, from 28 November.
+- Booking forms: 9 live, each 2 hours minimum notice, 24 hours cancellation notice, the two required tick boxes, redirect to /booked?f=key. Doctor-specific keys share the either-doctor form for now; the patient picks the doctor inside Semble. gp30-clinic-ps has its own form.
+- Sample products (children, vaccines, ECG and others) are still there. Semble only offers delete; waiting on the owners.
