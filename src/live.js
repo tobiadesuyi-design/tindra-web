@@ -106,7 +106,7 @@
       short.forEach(function (e) { e.textContent = dayShort; });
       if (box) box.innerHTML = NEXT.slots.map(function (s) {
         var d = toD(s.start), n = DOCNAME[s.doctor] || '';
-        return '<a class="slot" href="#book" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></a>';
+        return '<button type="button" class="slot" data-go="book" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
       }).join('') + '<a class="slot more" href="#book">More times</a>';
     } else {
       long.forEach(function (e) { e.textContent = 'Tuesday, Thursday and Saturday'; });
@@ -114,6 +114,7 @@
       if (box) box.innerHTML = '<a class="slot more" href="#book">See times and book</a>';
     }
   }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (b) location.hash = 'book'; });
   var origPaint = T.paint;
   if (typeof origPaint === 'function') T.paint = function () { var r = origPaint.apply(this, arguments); applyNext(); return r; };
   window.addEventListener('hashchange', function () { setTimeout(applyNext, 0); });
