@@ -49,6 +49,11 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
 export const onRequestGet = async ({ env: e, request }: { env: Env; request: Request }) => {
   E = e;
   const debug = new URL(request.url).searchParams.get('debug') === '1';
+  if (new URL(request.url).searchParams.get('debug') === 'schema') {
+    const q = '{ a: __type(name: "AvailabilitySlot") { fields { name type { name kind ofType { name kind } } } } b: __type(name: "AvailabilitySlotData") { fields { name type { name kind ofType { name kind } } } } c: __type(name: "AvailabilitySlotsDateRange") { inputFields { name type { name kind ofType { name } } } } }';
+    const r = await fetch('https://open.semble.io/graphql', { method: 'POST', headers: { 'content-type': 'application/json', 'x-token': env('SEMBLE_API_KEY') }, body: JSON.stringify({ query: q }) });
+    return new Response(await r.text(), { headers });
+  }
   const t0 = Date.now();
   if (!debug && cache && Date.now() - cache.at < 5 * 6e4) return new Response(JSON.stringify(cache.body), { headers });
   try {
