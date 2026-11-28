@@ -1737,6 +1737,16 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
 }
 
 /* v55 type: Figtree everywhere; the logo keeps Libre Caslon */
+.n2chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.n2chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}
+.n2chips a:hover{border-color:#1E2B40}
+.n2pgroup{scroll-margin-top:84px}
+@media(min-width:900px){.n2chips{display:none}}
+.svcfacts{list-style:none!important;padding:0!important;display:flex!important;flex-wrap:wrap;gap:8px!important;margin-top:16px!important}
+.svcfacts li{display:inline-flex!important;align-items:center;padding:6px 12px!important;border:1px solid var(--line);border-radius:999px;font-size:14px!important;color:var(--ink)!important;background:rgba(255,255,255,.5);margin:0!important}
+.svcfacts li::before{content:none!important}
+
+.svchead.tint-g+.band.surface{padding-top:8px!important}
 .brandlogo{max-width:100%}
 @media(max-width:420px){.hdr .brandlogo{height:26px!important}}
 .n2gmc{display:block;font-style:normal;font-size:13px;color:var(--ink-2);margin:2px 0 6px}
@@ -1957,14 +1967,14 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
 
 <template id="tpl-prices"><section class="band"><div class="wrap">
 <p class="crumb"><a href="#home">Home</a> / Prices</p><h1 class="page-h1">Prices</h1>
-<p class="n2lede">Same price in clinic or by video. Pay when you book.</p>
-<div class="n2pgrid"><div class="n2pgroup"><h2 class="n2ph">GP appointments</h2>
+<p class="n2lede">Same price in clinic or by video. Pay when you book.</p><nav class="n2chips" aria-label="Jump to prices"><a href="#prices" data-scroll="p-gp">GP</a><a href="#prices" data-scroll="p-skin">Skin</a><a href="#prices" data-scroll="p-tests">Tests</a><a href="#prices" data-scroll="p-fees">Other fees</a></nav>
+<div class="n2pgrid"><div class="n2pgroup" id="p-gp"><h2 class="n2ph">GP appointments</h2>
 <div class="n2pl"><div><span><b>30 minutes</b><small>One main concern, or a follow-up</small></span><em>£95</em></div><div><span><b>60 minutes</b><small>Several concerns, or more time to talk</small></span><em>£175</em></div></div>
-</div><div class="n2pgroup"><h2 class="n2ph">Skin</h2>
+</div><div class="n2pgroup" id="p-skin"><h2 class="n2ph">Skin</h2>
 <div class="n2pl"><div><span><b>Skin consultation and treatment plan</b><small>Acne, eczema or psoriasis, in clinic</small></span><em>£125</em></div><div><span><b>Neostrata Peel</b><small>Course of three £255</small></span><em>£95</em></div><div><span><b>Obagi Blue Peel Radiance</b><small>Course of three £360</small></span><em>£135</em></div><div><span><b>The Perfect Peel</b><small>Course of three £600</small></span><em>£225</em></div></div>
-</div><div class="n2pgroup"><h2 class="n2ph">Tests</h2>
+</div><div class="n2pgroup" id="p-tests"><h2 class="n2ph">Tests</h2>
 <div class="n2pl"><div><span><b>GP appointment first</b><small>Tests are priced one by one and agreed with you before anything is taken</small></span><em>£95</em></div></div>
-</div><div class="n2pgroup"><h2 class="n2ph">Other fees</h2>
+</div><div class="n2pgroup" id="p-fees"><h2 class="n2ph">Other fees</h2>
 <div class="n2pl"><div><span><b>Fit note, written at your appointment</b></span><em>£20</em></div><div><span><b>Letter or certificate of fact, no examination</b></span><em>£40</em></div><div><span><b>Repeat private prescription</b><small>For a medicine your TINDRA GP already prescribes</small></span><em>£20</em></div><div><span><b>Insurance claim form</b></span><em>£45</em></div><div><span><b>Medical report with examination</b></span><em>From £150</em></div></div>
 </div></div><p class="n2fine">Included in every appointment: the prescription written on the day, a written summary of your plan, and a referral letter if you need one. You pay the pharmacy for medicines.</p>
 <p class="n2fine">Free to change or cancel up to 24 hours before. <a href="#booking-terms">Booking terms</a></p>
@@ -2371,7 +2381,7 @@ document.documentElement.lang='en-GB';window.__flip=true; /* fixed order: Dr Sek
   var PRICE={'30':'£95','60':'£175'};
   var DOCS0=[{id:'any',label:'First available',full:'First available GP'},{id:'tt',label:'Dr Tuyindi',full:'Dr Tatiana Tuyindi'},{id:'ps',label:'Dr Sekaran',full:'Dr Preshgena Sekaran'}];var DOCS=window.__flip?[DOCS0[0],DOCS0[2],DOCS0[1]]:DOCS0;
   var VIEWS=['home','private-gp','book','book-details','book-time','booked'];
-  function oldHash(){if(location.hash==='#manage'||location.hash==='#health-form')history.replaceState(null,'','#patients')}oldHash();window.addEventListener('hashchange',oldHash);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-scroll]');if(!a)return;e.preventDefault();var el=document.getElementById(a.dataset.scroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});function oldHash(){if(location.hash==='#manage'||location.hash==='#health-form')history.replaceState(null,'','#patients')}oldHash();window.addEventListener('hashchange',oldHash);
   var PAGES=['prices','tests','skin-care','skin','skin-treatments','blood-tests','sexual-health','contact','patients','womens-health','mens-health','health-checks','urgent-care','privacy','booking-terms','complaints','accessibility','cookies'];
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var days=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1);
