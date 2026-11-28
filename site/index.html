@@ -1650,6 +1650,12 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
 .course b{color:var(--ink);font-weight:600}
 
 /* v54 lighter home and GP page */
+.n2ph{font:600 14px/1.3 var(--sans)!important;color:var(--ink-2);margin:36px 0 8px!important;letter-spacing:0}
+.n2pl{border-top:1px solid var(--ink)}
+.n2pl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.n2pl b{display:block;font-weight:600}.n2pl small{display:block;font-size:14px;color:var(--ink-2);margin-top:2px}
+.n2pl em{font-style:normal;font-weight:600;white-space:nowrap}
+
 .n2topics{list-style:none;padding:0;margin:24px 0 0;display:grid;border-top:1px solid var(--line)}
 .n2topics li{padding:16px 0;border-bottom:1px solid var(--line)}
 .n2topics b{display:block;font:600 18px/1.35 var(--sans)!important}
@@ -1889,36 +1895,28 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
 <!-- GENERIC PAGES -->
 <main id="v-page" data-view hidden><div id="pageBody"></div></main>
 
-<template id="tpl-prices"><section class="band" id="prices-fees">
-    <div class="wrap feegrid">
-      <div>
-        <p class="crumb"><a href="#home">Home</a> / Prices</p><h1 class="page-h1">Prices</h1>
-        <p class="lede">The same price in clinic or by video. Pay at your appointment.</p>
-<div class="pricepair"><a class="pp" href="#book" data-preset="30"><span class="len">30 minutes</span><span class="amt">£95</span><span class="for">One main concern, or a follow-up</span><span class="go">Book 30 minutes</span></a><a class="pp" href="#book" data-preset="60"><span class="len">60 minutes</span><span class="amt">£175</span><span class="for">Several concerns, or more time to talk</span><span class="go">Book 60 minutes</span></a></div><div class="incl">
-          <div><h3>Included</h3><ul><li>Time with your GP, in clinic or by video</li><li>A written summary of your plan, the same day</li><li>Referral letters, if you need one</li></ul></div>
-          <div><h3>Costs extra</h3><ul><li>Blood tests and other tests</li><li>Medicines on a private prescription</li></ul><p>Always priced and agreed with you first.</p></div>
-        </div>
-        <div class="otherfees"><h3>Other fees</h3><table><tbody>
-<tr><td>Fit note, written at your appointment</td><td>£20</td></tr>
-<tr><td>Letter or certificate of fact, no examination</td><td>£40</td></tr>
-<tr><td>Repeat private prescription, for a medicine your TINDRA GP already prescribes</td><td>£20</td></tr>
-<tr><td>Insurance claim form</td><td>£45</td></tr>
-
-<tr><td>Medical report with examination</td><td>from £150</td></tr>
-</tbody></table><p>The prescription written at your appointment is included. You pay the pharmacy for the medicine.</p></div>
-        <p class="feeline">Skin condition consultations are £125. Skin peels start from £95. Free to change or cancel up to 24 hours before. <a href="#booking-terms">Booking terms</a></p>
-      </div>
-      
-    </div>
-  </section>
-
-<section class="band surface"><div class="wrap faqgrid"><div><h2 class="h2">Questions</h2></div><div class="faq">
+<template id="tpl-prices"><section class="band"><div class="wrap n2narrow">
+<p class="crumb"><a href="#home">Home</a> / Prices</p><h1 class="page-h1">Prices</h1>
+<p class="n2lede">Same price in clinic or by video. Pay at your appointment.</p>
+<h2 class="n2ph">GP appointments</h2>
+<div class="n2pl"><div><span><b>30 minutes</b><small>One main concern, or a follow-up</small></span><em>£95</em></div><div><span><b>60 minutes</b><small>Several concerns, or more time to talk</small></span><em>£175</em></div></div>
+<h2 class="n2ph">Skin</h2>
+<div class="n2pl"><div><span><b>Skin consultation and treatment plan</b><small>Acne, eczema or psoriasis, in clinic</small></span><em>£125</em></div><div><span><b>Neostrata Peel</b><small>Course of three £255</small></span><em>£95</em></div><div><span><b>Obagi Blue Peel Radiance</b><small>Course of three £360</small></span><em>£135</em></div><div><span><b>The Perfect Peel</b><small>Course of three £600</small></span><em>£225</em></div></div>
+<h2 class="n2ph">Tests</h2>
+<div class="n2pl"><div><span><b>GP appointment first</b><small>Tests are priced one by one and agreed with you before anything is taken</small></span><em>£95</em></div></div>
+<h2 class="n2ph">Other fees</h2>
+<div class="n2pl"><div><span><b>Fit note, written at your appointment</b></span><em>£20</em></div><div><span><b>Letter or certificate of fact, no examination</b></span><em>£40</em></div><div><span><b>Repeat private prescription</b><small>For a medicine your TINDRA GP already prescribes</small></span><em>£20</em></div><div><span><b>Insurance claim form</b></span><em>£45</em></div><div><span><b>Medical report with examination</b></span><em>From £150</em></div></div>
+<p class="n2fine">Included in every appointment: the prescription written on the day, a written summary of your plan, and a referral letter if you need one. You pay the pharmacy for medicines.</p>
+<p class="n2fine">Free to change or cancel up to 24 hours before. <a href="#booking-terms">Booking terms</a></p>
+<div class="n2topbtn"><a class="btn" href="#book">Book an appointment</a></div>
+</div></section>
+<section class="band surface"><div class="wrap n2narrow"><h2 class="h2">Questions</h2><div class="faq">
         <details name="faq3" open><summary>How much does a private GP appointment cost?</summary><p>£95 for 30 minutes or £175 for 60 minutes, in clinic or by video. Tests, prescriptions and referrals cost extra, and we always tell you the cost first.</p></details>
         <details name="faq3"><summary>Do I need a referral or insurance?</summary><p>No. You can book directly. You don't need a referral from your NHS GP, and you don't need health insurance.</p></details>
         <details name="faq3"><summary>Should I book 30 or 60 minutes?</summary><p>Thirty minutes suits a focused concern or a follow-up. Choose sixty for several concerns or a fuller discussion of your history.</p></details>
         <details name="faq3"><summary>Can I have a video appointment?</summary><p>Yes. Choose video when you book. It costs the same as seeing us in clinic. If your GP needs to examine you, they'll arrange to see you in Hornchurch.</p></details>
         <details name="faq3"><summary>Do you see children?</summary><p>No. We see adults aged 18 and over. For children, contact your NHS GP or call NHS 111.</p></details><details name="faq3"><summary>Will this affect my NHS GP?</summary><p>No. You stay registered with your NHS practice. With your agreement, your TINDRA doctor can share relevant information with them.</p></details>
-      </div></div></section><section class="band closing"><div class="wrap"><h2 class="h2">Book an appointment</h2><p>Same price in clinic or by video.</p><div class="hero6-actions"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#home" data-call>Call 01708 946 095</a></div></div></section></template>
+      </div></div></section></template>
 <template id="tpl-womens-health">
 <section class="svchead tint-w"><div class="wrap svcgrid">
   <div class="svccopy"><p class="crumb"><a href="#home">Home</a> / Women’s health</p>
