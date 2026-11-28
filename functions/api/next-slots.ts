@@ -1,8 +1,8 @@
 // next-slots: the next available GP times for the home page. Server only.
 // Cloudflare Pages Function at /api/next-slots. Secrets (Cloudflare environment variables): SEMBLE_API_KEY, SEMBLE_USER_TT, SEMBLE_USER_PS, SEMBLE_LOCATION_ID.
-// Returns only start and doctor. Logs status and duration only.
+// Returns start, doctor and the doctor's Semble user id (used as doctorId on the booking link). Logs status and duration only.
 
-type Slot = { start: string; doctor: 'tt' | 'ps' };
+type Slot = { start: string; doctor: 'tt' | 'ps'; doctorId: string };
 let cache: { at: number; body: { date: string | null; slots: Slot[] } } | null = null;
 
 type Env = Record<string, string>;
@@ -38,7 +38,7 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
     if (!s.user || !ids[s.user.id]) continue;
     const endAt = (s.endLocal || s.startLocal).slice(0, 16);
     for (let t = s.startLocal.slice(0, 16); add30(t) <= endAt || t === s.startLocal.slice(0, 16) && endAt === t; t = add30(t)) {
-      if (t >= minLocal) all.push({ start: t, doctor: ids[s.user.id] });
+      if (t >= minLocal) all.push({ start: t, doctor: ids[s.user.id], doctorId: s.user.id });
       if (all.length > 400) break;
     }
   }

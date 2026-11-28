@@ -4,6 +4,7 @@
    Config comes from window.TINDRA_CONFIG, written at build time by scripts/build.mjs. */
 (function () {
   'use strict';
+  var DOCID = {};
   var C = window.TINDRA_CONFIG || { forms: {}, iframeBase: '', allowedOrigin: '' };
   var T = window.TINDRA;
   if (!T) return;
@@ -48,11 +49,13 @@
       frameWrap.innerHTML = '<p class="field-note">Online booking for this appointment opens soon. Call us on <a href="tel:01708946095">' + PHONE + '</a> and we will book you in.</p>';
       return;
     }
-    if (frameWrap.dataset.key === key) return;
-    frameWrap.dataset.key = key;
+    var fkey = key + ':' + ((S.doctor === 'ps' || S.doctor === 'tt') && DOCID[S.doctor] || '');
+    if (frameWrap.dataset.key === fkey) return;
+    frameWrap.dataset.key = fkey;
     frameWrap.innerHTML = '<p class="field-note" data-loading>Loading secure booking…</p>';
     var f = document.createElement('iframe');
-    f.src = C.iframeBase + encodeURIComponent(token);
+    var did = (S.doctor === 'ps' || S.doctor === 'tt') && DOCID[S.doctor];
+    f.src = C.iframeBase + encodeURIComponent(token) + (did ? '&doctorId=' + encodeURIComponent(did) : '');
     f.title = 'Secure booking and payment';
     f.setAttribute('allow', 'payment');
     f.style.cssText = 'width:100%;border:0;min-height:' + (innerWidth < 700 ? 1200 : 960) + 'px';
@@ -106,7 +109,7 @@
       short.forEach(function (e) { e.textContent = dayShort; });
       if (box) box.innerHTML = NEXT.slots.map(function (s) {
         var d = toD(s.start), n = DOCNAME[s.doctor] || '';
-        return '<button type="button" class="slot" data-go="book" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
+        return '<button type="button" class="slot" data-go="book" data-doc="' + s.doctor + '" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
       }).join('') + '<a class="slot more" href="#book">More times</a>';
     } else {
       long.forEach(function (e) { e.textContent = 'Tuesday, Thursday and Saturday'; });
@@ -114,13 +117,13 @@
       if (box) box.innerHTML = '<a class="slot more" href="#book">See times and book</a>';
     }
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (b) location.hash = 'book'; });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-go="book"]'); if (!b) return; if (b.dataset.doc) { S.doctor = b.dataset.doc; S.prefDoctor = b.dataset.doc; } location.hash = 'book'; });
   var origPaint = T.paint;
   if (typeof origPaint === 'function') T.paint = function () { var r = origPaint.apply(this, arguments); applyNext(); return r; };
   window.addEventListener('hashchange', function () { setTimeout(applyNext, 0); });
   applyNext();
   if (C.nextSlotsUrl) {
-    fetch(C.nextSlotsUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { NEXT = j; applyNext(); }).catch(function () {});
+    fetch(C.nextSlotsUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { NEXT = j; ((j && j.slots) || []).forEach(function (x) { if (x.doctorId) DOCID[x.doctor] = x.doctorId; }); applyNext(); }).catch(function () {});
   }
 
   /* Contact form */
