@@ -158,8 +158,7 @@
   },
   "other_fees_status": "SIGNED OFF 28 Nov",
   "payment": {
-    "now": "Pay at your appointment",
-    "after_semble_pay": "Pay when you book",
-    "status": "Switch copy when Semble Pay is live"
+    "now": "Pay when you book",
+    "status": "Semble Pay connected; pre-payment on for all 8 bookable products, 28 Nov"
   }
 }

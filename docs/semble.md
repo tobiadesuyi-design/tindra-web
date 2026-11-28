@@ -172,3 +172,9 @@ Done in Semble by Claude on 28 November:
 - The online booking page reads only three URL options besides the token: `doctorId`, `bookableProductId` and `locationId`. It cannot open on a set date or time.
 - So a time shown on the site opens that doctor's diary (`doctorId`), not the exact time. The patient taps the time again there.
 - The booking page currently shows "No available appointments" for 28 to 30 November, while the API returns Saturday times. Likely cause: the doctors have not yet accepted their Semble invites, or online booking availability is not linked to them. Check again once they accept.
+
+## Payment on, 28 November
+
+- Semble Pay is connected (Settings, Integrations). Card, Apple Pay, Google Pay and Klarna are on for online booking.
+- All 8 bookable products now use "Enable pre-payment for online booking": GP 30 and 60 minutes in clinic and by video, skin consultation, and the three peels.
+- Extra fees (fit note, letters, forms, reports) are charged at the appointment. Peel courses are paid in clinic at the first peel.
