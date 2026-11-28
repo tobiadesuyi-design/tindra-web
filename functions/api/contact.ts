@@ -1,20 +1,20 @@
 // contact: emails a website message to the clinic inbox. Stores nothing, logs no message content.
-// Secrets: RESEND_API_KEY, CONTACT_TO, SITE_ORIGIN.
+// Cloudflare Pages Function at /api/contact. Secrets: RESEND_API_KEY, CONTACT_TO.
 
-const env = (k: string) => Deno.env.get(k) ?? '';
-const ORIGIN = env('SITE_ORIGIN') || 'https://tindrahealth.co.uk';
-const cors = { 'access-control-allow-origin': ORIGIN, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST' };
+type Env = Record<string, string>;
+let E: Env = {};
+const env = (k: string) => E[k] ?? '';
+const cors = {};
 const TOPICS = ['booking', 'prices', 'peels', 'health-checks', 'other'];
 const hits = new Map<string, number[]>();
 
 const reply = (status: number, body: Record<string, unknown> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json' } });
 
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-  if (req.method !== 'POST') return reply(405);
+export const onRequestPost = async ({ request: req, env: e }: { request: Request; env: Env }) => {
+  E = e;
 
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
+  const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < 36e5);
   if (recent.length >= 5) return reply(429);
@@ -40,4 +40,4 @@ Deno.serve(async (req) => {
   });
   console.log(JSON.stringify({ status: r.status }));
   return r.ok ? reply(200) : reply(502);
-});
+};

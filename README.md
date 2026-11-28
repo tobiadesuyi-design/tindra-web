@@ -9,7 +9,7 @@ Private GP and skin clinic at Westland Medical Centre, Hornchurch. TINDRA is a t
 | `site/index.html` | The signed-off site (prototype v53), every page and state |
 | `src/live.js` | Live layer: Semble booking form, next available times, contact form |
 | `scripts/build.mjs` | Builds `dist/` and writes the Semble form tokens into the page |
-| `supabase/functions` | `next-slots` (Semble times) and `contact` (emails the clinic) |
+| `functions/api` | Cloudflare Pages Functions: `next-slots` (Semble times) and `contact` (emails the clinic) |
 | `contracts/` | Prices, Semble forms, routes, design tokens. Sources of truth |
 | `docs/` | The build pack |
 
@@ -21,11 +21,11 @@ Private GP and skin clinic at Westland Medical Centre, Hornchurch. TINDRA is a t
 ## Cloudflare Pages
 
 - Build command `npm run build`, output `dist`, Node 20.
-- Environment: `NEXT_SLOTS_URL`, `CONTACT_URL` (the two Supabase function URLs), `PLAUSIBLE_DOMAIN` (optional).
+- Environment: `NEXT_SLOTS_URL=/api/next-slots`, `CONTACT_URL=/api/contact`, `PLAUSIBLE_DOMAIN` (optional).
 
-## Supabase secrets
+## Cloudflare secrets
 
-`SEMBLE_API_KEY`, `SEMBLE_USER_TT`, `SEMBLE_USER_PS`, `SEMBLE_LOCATION_ID`, `RESEND_API_KEY`, `CONTACT_TO`, `SITE_ORIGIN`. Never in the repo, never in chat.
+`SEMBLE_API_KEY`, `SEMBLE_USER_TT`, `SEMBLE_USER_PS`, `SEMBLE_LOCATION_ID`, `RESEND_API_KEY`, `CONTACT_TO`, set as encrypted environment variables on the Pages project. Never in the repo, never in chat.
 
 ## Turning on a Semble form
 

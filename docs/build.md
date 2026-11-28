@@ -95,7 +95,7 @@ Layout rules
 | App | Vite, React, TypeScript, React Router, Tailwind; static build, pre-rendered pages for search |
 | Styling | Tailwind theme generated from `contracts/tokens.json`; no inline colour values |
 | Content | `contracts/content.json` and per-page copy in `src/content/*.ts`, copied from the prototype word for word |
-| Server | Supabase edge functions only: `next-slots`, `contact` |
+| Server | Cloudflare Pages Functions: `/api/next-slots`, `/api/contact` |
 | Secrets | `SEMBLE_API_KEY`, `SEMBLE_USER_TT`, `SEMBLE_USER_PS`, `SEMBLE_LOCATION_ID`, `RESEND_API_KEY` in Supabase secrets |
 | Email | Resend, from `website@tindrahealth.co.uk` to `hello@tindrahealth.co.uk` |
 | Analytics | Plausible, cookieless, custom event `booking_step` |

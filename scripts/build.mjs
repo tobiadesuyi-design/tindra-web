@@ -6,7 +6,7 @@ const config = {
   iframeBase: forms.iframe_base,
   allowedOrigin: forms.allowed_origin,
   forms: Object.fromEntries(forms.forms.filter(f => f.token).map(f => [f.key, f.token])),
-  nextSlotsUrl: process.env.NEXT_SLOTS_URL || '',
+  nextSlotsUrl: process.env.NEXT_SLOTS_URL || '/api/next-slots',
   contactUrl: process.env.CONTACT_URL || '',
 };
 

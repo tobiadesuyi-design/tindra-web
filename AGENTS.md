@@ -8,7 +8,7 @@ UI: match the prototype at 1440 and 390 wide within 2 px; Playwright screenshot 
 
 Equal standing: the two doctors always appear with identical size, weight, treatment and wording. Wherever they appear together, Dr Preshgena Sekaran comes first, then Dr Tatiana Tuyindi, set once in `lib/doctorOrder.ts`. Presh is never written as "Precious".
 
-Data: no patient data in the website, its database, its logs or its analytics. The Semble API key lives only in a Supabase secret and is used only by the `next-slots` edge function. Never call the Semble API from the browser.
+Data: no patient data in the website, its database, its logs or its analytics. The Semble API key lives only in a Cloudflare secret and is used only by the `next-slots` function. Never call the Semble API from the browser.
 
 Never: stock or generated photos of people presented as the doctors; sparkle icons; small-caps eyebrow labels; floating shadowed cards; tick-mark trust rows; middle-dot separators; em dashes; "X, not Y" slogans; modals for errors; red except for emergencies and errors.
 

@@ -1,13 +1,14 @@
 // next-slots: the next available GP times for the home page. Server only.
-// Secrets: SEMBLE_API_KEY, SEMBLE_USER_TT, SEMBLE_USER_PS, SEMBLE_LOCATION_ID, SITE_ORIGIN.
+// Cloudflare Pages Function at /api/next-slots. Secrets (Cloudflare environment variables): SEMBLE_API_KEY, SEMBLE_USER_TT, SEMBLE_USER_PS, SEMBLE_LOCATION_ID.
 // Returns only start and doctor. Logs status and duration only.
 
 type Slot = { start: string; doctor: 'tt' | 'ps' };
 let cache: { at: number; body: { date: string | null; slots: Slot[] } } | null = null;
 
-const env = (k: string) => Deno.env.get(k) ?? '';
-const ORIGIN = env('SITE_ORIGIN') || 'https://tindrahealth.co.uk';
-const headers = { 'content-type': 'application/json', 'access-control-allow-origin': ORIGIN, 'cache-control': 'public, max-age=300' };
+type Env = Record<string, string>;
+let E: Env = {};
+const env = (k: string) => E[k] ?? '';
+const headers = { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' };
 
 const QUERY = `query Slots($userIds: [ID!], $locationIds: [ID!], $start: Date!, $end: Date!) {
   availabilitySlots(userIds: $userIds, locationIds: $locationIds, dateRange: { start: $start, end: $end }) {
@@ -44,8 +45,8 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
   return { date, slots: out.sort((a, b) => a.start.localeCompare(b.start)) };
 }
 
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: { ...headers, 'access-control-allow-methods': 'GET' } });
+export const onRequestGet = async ({ env: e }: { env: Env }) => {
+  E = e;
   const t0 = Date.now();
   if (cache && Date.now() - cache.at < 5 * 6e4) return new Response(JSON.stringify(cache.body), { headers });
   try {
@@ -58,4 +59,4 @@ Deno.serve(async (req) => {
     const body = cache && Date.now() - cache.at < 36e5 ? cache.body : { date: null, slots: [] };
     return new Response(JSON.stringify(body), { headers });
   }
-});
+};
