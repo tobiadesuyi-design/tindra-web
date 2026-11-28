@@ -45,13 +45,18 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
   all.sort((a, b) => a.start.localeCompare(b.start));
   if (!all.length) return { date: null, slots: [] };
   const date = all[0].start.slice(0, 10);
-  const day = all.filter((s) => s.start.startsWith(date));
-  // Alternate doctors where both have times, Dr Sekaran first.
-  const ps = day.filter((s) => s.doctor === 'ps'), tt = day.filter((s) => s.doctor === 'tt');
+  // Up to 6 times over the first 3 days with availability, alternating doctors within each day, Dr Sekaran first.
+  const days = [...new Set(all.map((s) => s.start.slice(0, 10)))].slice(0, 3);
   const out: Slot[] = [];
-  while (out.length < 4 && (ps.length || tt.length)) {
-    if (ps.length) out.push(ps.shift()!);
-    if (out.length < 4 && tt.length) out.push(tt.shift()!);
+  for (const d of days) {
+    const day = all.filter((s) => s.start.startsWith(d));
+    const ps = day.filter((s) => s.doctor === 'ps'), tt = day.filter((s) => s.doctor === 'tt');
+    let n = 0;
+    while (out.length < 6 && n < 4 && (ps.length || tt.length)) {
+      if (ps.length) { out.push(ps.shift()!); n++; }
+      if (out.length < 6 && n < 4 && tt.length) { out.push(tt.shift()!); n++; }
+    }
+    if (out.length >= 6) break;
   }
   return { date, slots: out.sort((a, b) => a.start.localeCompare(b.start)) };
 }

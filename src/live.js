@@ -109,10 +109,19 @@
       var dayShort = first.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
       long.forEach(function (e) { e.textContent = dayLong; });
       short.forEach(function (e) { e.textContent = dayShort; });
-      if (box) box.innerHTML = NEXT.slots.map(function (s) {
-        var d = toD(s.start), n = DOCNAME[s.doctor] || '';
-        return '<button type="button" class="slot" data-go="book" data-doc="' + s.doctor + '" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
-      }).join('') + '<a class="slot more" href="#book">More times</a>';
+      var groups = [];
+      NEXT.slots.forEach(function (s) { var k = s.start.slice(0, 10); var g = groups[groups.length - 1]; if (!g || g.k !== k) { g = { k: k, items: [] }; groups.push(g); } g.items.push(s); });
+      var first = true;
+      if (box) box.innerHTML = groups.map(function (g) {
+        var dd = toD(g.items[0].start);
+        var head = first ? '' : '<p class="slotday">' + dd.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) + '</p>';
+        first = false;
+        return head + '<div class="slotgrp">' + g.items.map(function (s) {
+          var d = toD(s.start), n = DOCNAME[s.doctor] || '';
+          var dl = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+          return '<button type="button" class="slot" data-go="book" data-doc="' + s.doctor + '" aria-label="Book ' + fmtTime(d) + ' on ' + dl + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></button>';
+        }).join('') + '</div>';
+      }).join('');
     } else {
       long.forEach(function (e) { e.textContent = 'Tuesday, Thursday and Saturday'; });
       short.forEach(function (e) { e.textContent = 'Tue, Thu, Sat'; });
