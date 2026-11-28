@@ -12,7 +12,7 @@ const headers = { 'content-type': 'application/json', 'cache-control': 'public, 
 
 const QUERY = `query Slots($userIds: [String], $dateRange: AvailabilitySlotsDateRange!) {
   availabilitySlots(userIds: $userIds, dateRange: $dateRange) {
-    data { start userId }
+    data { startLocal user { id } }
   }
 }`;
 
@@ -23,15 +23,17 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
   const r = await fetch('https://open.semble.io/graphql', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-token': env('SEMBLE_API_KEY') },
-    body: JSON.stringify({ query: QUERY, variables: { userIds: Object.keys(ids), dateRange: { start: now.toISOString(), end: end.toISOString() } } }),
+    body: JSON.stringify({ query: QUERY, variables: { userIds: Object.keys(ids), dateRange: { start: now.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) } } }),
   });
   if (!r.ok) throw new Error(`semble ${r.status} ` + (await r.text()).slice(0, 500));
   const j = await r.json();
   if (j.errors) throw new Error('semble: ' + j.errors.map((e: { message: string }) => e.message).join('; '));
-  const min = now.getTime() + 2 * 36e5;
+  // Semble gives clinic local time (Europe/London). Keep it local; the site shows it as is.
+  const minLocal = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .format(new Date(now.getTime() + 2 * 36e5)).replace(' ', 'T');
   const all: Slot[] = (j?.data?.availabilitySlots?.data ?? [])
-    .filter((s: { start: string; userId: string }) => ids[s.userId] && new Date(s.start).getTime() >= min)
-    .map((s: { start: string; userId: string }) => ({ start: s.start, doctor: ids[s.userId] }))
+    .filter((s: { startLocal: string; user?: { id: string } }) => s.user && ids[s.user.id] && s.startLocal.slice(0, 16) >= minLocal)
+    .map((s: { startLocal: string; user: { id: string } }) => ({ start: s.startLocal.slice(0, 16), doctor: ids[s.user.id] }))
     .sort((a: Slot, b: Slot) => a.start.localeCompare(b.start));
   if (!all.length) return { date: null, slots: [] };
   const date = all[0].start.slice(0, 10);
@@ -49,11 +51,6 @@ async function fetchSlots(): Promise<{ date: string | null; slots: Slot[] }> {
 export const onRequestGet = async ({ env: e, request }: { env: Env; request: Request }) => {
   E = e;
   const debug = new URL(request.url).searchParams.get('debug') === '1';
-  if (new URL(request.url).searchParams.get('debug') === 'schema') {
-    const q = '{ a: __type(name: "AvailabilitySlot") { fields { name type { name kind ofType { name kind } } } } b: __type(name: "AvailabilitySlotData") { fields { name type { name kind ofType { name kind } } } } c: __type(name: "AvailabilitySlotsDateRange") { inputFields { name type { name kind ofType { name } } } } }';
-    const r = await fetch('https://open.semble.io/graphql', { method: 'POST', headers: { 'content-type': 'application/json', 'x-token': env('SEMBLE_API_KEY') }, body: JSON.stringify({ query: q }) });
-    return new Response(await r.text(), { headers });
-  }
   const t0 = Date.now();
   if (!debug && cache && Date.now() - cache.at < 5 * 6e4) return new Response(JSON.stringify(cache.body), { headers });
   try {

@@ -90,22 +90,22 @@
   /* Next available. Real times from /api/next-slots; until Semble answers, no invented times. */
   var NEXT = null;
   var DOCNAME = { ps: 'Dr Sekaran', tt: 'Dr Tuyindi' };
+  /* Slot times arrive as clinic local time, e.g. 2026-12-01T09:30. Read them as written. */
+  function toD(s) { return new Date(String(s).slice(0, 16) + ':00Z'); }
   function fmtTime(d) {
-    var h = d.toLocaleString('en-GB', { hour: 'numeric', hour12: true, timeZone: 'Europe/London' }).replace(' ', '');
-    var m = d.toLocaleString('en-GB', { minute: '2-digit', timeZone: 'Europe/London' });
-    if (m.length < 2) m = '0' + m;
-    return h.replace(/(am|pm)$/, '.' + m + '$1');
+    var h = d.getUTCHours(), m = d.getUTCMinutes();
+    return (h % 12 || 12) + '.' + (m < 10 ? '0' : '') + m + (h < 12 ? 'am' : 'pm');
   }
   function applyNext() {
     var box = $('#heroSlots'), long = document.querySelectorAll('[data-next-long]'), short = document.querySelectorAll('[data-next-short]');
     if (NEXT && NEXT.slots && NEXT.slots.length) {
-      var first = new Date(NEXT.slots[0].start);
-      var dayLong = first.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
-      var dayShort = first.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Europe/London' });
+      var first = toD(NEXT.slots[0].start);
+      var dayLong = first.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+      var dayShort = first.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
       long.forEach(function (e) { e.textContent = dayLong; });
       short.forEach(function (e) { e.textContent = dayShort; });
       if (box) box.innerHTML = NEXT.slots.map(function (s) {
-        var d = new Date(s.start), n = DOCNAME[s.doctor] || '';
+        var d = toD(s.start), n = DOCNAME[s.doctor] || '';
         return '<a class="slot" href="#book" aria-label="Book ' + fmtTime(d) + ' on ' + dayLong + ' with ' + n + '">' + fmtTime(d) + '<small>' + n + '</small></a>';
       }).join('') + '<a class="slot more" href="#book">More times</a>';
     } else {
