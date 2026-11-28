@@ -158,3 +158,11 @@ Done in Semble by Claude on 28 November:
 - Hours (placeholder): Tue Dr Sekaran 9am to 5pm; Thu Dr Tuyindi 12pm to 8pm; Sat both 9am to 1pm. Weekly, from 28 November.
 - Booking forms: 9 live, each 2 hours minimum notice, 24 hours cancellation notice, the two required tick boxes, redirect to /booked?f=key. Doctor-specific keys share the either-doctor form for now; the patient picks the doctor inside Semble. gp30-clinic-ps has its own form.
 - Sample products (children, vaccines, ECG and others) are still there. Semble only offers delete; waiting on the owners.
+
+### Later on 28 November
+
+- General: practice name "TINDRA Private GP", email sender "TINDRA", SMS sender "TINDRA", CQC number 1-1400152028 (Westland). Practice emails still Tobi's Gmail until the domain's email exists.
+- Branding: TINDRA plaque logo (500 px PNG) and brand colour #1E2B40.
+- Patient messages, all in TINDRA wording: booking confirmation (clinic and video), reminder email and text 24 hours before (clinic and video), cancellation emails, and a follow-up email 2 days after every appointment.
+- Doctors: alerts on for new bookings, tasks and lab results.
+- Extra fees added as products: fit note £20, letter £40, repeat prescription £20, insurance claim form £45, medical report from £150.
