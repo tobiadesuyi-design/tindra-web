@@ -53,7 +53,7 @@
       "semble_user_id": "TO CONFIRM"
     }
   ],
-  "doctor_order": "random per session; never fixed",
+  "doctor_order": "Dr Sekaran first, then Dr Tuyindi, everywhere on the site",
   "prices": {
     "gp30": {
       "label": "30 minutes",
@@ -90,9 +90,9 @@
       "minutes": "TO CONFIRM",
       "course_of_three": 255
     },
-    "blood_tests": "GP appointment \u00a395, tests priced per test and agreed first",
-    "sexual_health": "From \u00a395",
-    "health_checks": "60 minutes, \u00a3175",
+    "blood_tests": "GP appointment £95, tests priced per test and agreed first",
+    "sexual_health": "From £95",
+    "health_checks": "60 minutes, £175",
     "peel_courses_note": "Course of three is sold at the first skin check, in clinic, not online",
     "status": "SIGNED OFF 28 Nov"
   },
@@ -155,5 +155,10 @@
       "sun"
     ]
   },
-  "other_fees_status": "SIGNED OFF 28 Nov"
+  "other_fees_status": "SIGNED OFF 28 Nov",
+  "payment": {
+    "now": "Pay at your appointment",
+    "after_semble_pay": "Pay when you book",
+    "status": "Switch copy when Semble Pay is live"
+  }
 }

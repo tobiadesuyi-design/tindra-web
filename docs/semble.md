@@ -166,3 +166,9 @@ Done in Semble by Claude on 28 November:
 - Patient messages, all in TINDRA wording: booking confirmation (clinic and video), reminder email and text 24 hours before (clinic and video), cancellation emails, and a follow-up email 2 days after every appointment.
 - Doctors: alerts on for new bookings, tasks and lab results.
 - Extra fees added as products: fit note £20, letter £40, repeat prescription £20, insurance claim form £45, medical report from £150.
+
+## Booking link limits, checked 28 November
+
+- The online booking page reads only three URL options besides the token: `doctorId`, `bookableProductId` and `locationId`. It cannot open on a set date or time.
+- So a time shown on the site opens that doctor's diary (`doctorId`), not the exact time. The patient taps the time again there.
+- The booking page currently shows "No available appointments" for 28 to 30 November, while the API returns Saturday times. Likely cause: the doctors have not yet accepted their Semble invites, or online booking availability is not linked to them. Check again once they accept.
