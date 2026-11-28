@@ -1737,15 +1737,22 @@ form.hf{grid-template-columns:minmax(0,1fr)!important}
 }
 
 /* v55 type: Figtree everywhere; the logo keeps Libre Caslon */
+.n2gpgrid{display:grid;gap:32px;margin-top:8px}
+@media(min-width:900px){.n2gpgrid{grid-template-columns:1.3fr 1fr;gap:64px;align-items:start}}
+.n2incl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.n2incl li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
+.n2gpside .n2row{margin-top:0;font-size:17px}
+.n2extra{margin-top:28px!important}
+#v-private-gp .page-h1{max-width:none!important}
+#v-private-gp .page-h1{font-size:clamp(36px,4.4vw,60px)!important}
+
+@media(min-width:900px){.n2doors3{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .faqgrid{display:block!important}
 .faqgrid .faq{margin-top:20px;max-width:760px}
 .band.surface+.band.closing{padding-top:0!important}
 .closing .h2{max-width:none!important}
 .tc .tch h3{margin-bottom:8px!important}
 
-.n2gpgrid{display:grid;gap:32px}
-@media(min-width:900px){.n2gpgrid{grid-template-columns:1.2fr 1fr;gap:72px;align-items:end}}
-.n2gpside .n2facts{margin-top:0}
 @media(min-width:1100px){.n2even{grid-template-columns:1fr 1fr!important}}
 @media(min-width:760px){.n2even{grid-template-columns:1fr!important}.n2split{grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}#find-sec .n2split{grid-template-columns:1fr 1fr}.n2svc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:0}.n2svc a{display:block;border-top:1px solid var(--ink);border-bottom:0;padding-top:18px}.n2svc em{display:block;margin-top:10px}#help-sec .n2facts{grid-template-columns:repeat(3,1fr);gap:24px}}
 .n2pgrid{display:grid;gap:0 64px}
@@ -1774,7 +1781,7 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
     <nav class="nav" aria-label="Main">
       <a href="#private-gp">Private GP</a>
       <a href="#skin-care">Skin</a>
-      <a href="#blood-tests">Tests and screening</a>
+      <a href="#tests">Tests and screening</a>
       <a href="#prices">Prices</a>
       <a href="#home" data-jump="find">Find us</a>
       <a class="navphone" href="#home" data-call>01708 946 095</a>
@@ -1794,7 +1801,7 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
     <ul class="m1">
       <li><a href="#private-gp">Private GP</a></li>
       <li><a href="#skin-care">Skin</a></li>
-      <li><a href="#blood-tests">Tests and screening</a></li>
+      <li><a href="#tests">Tests and screening</a></li>
       <li><a href="#prices">Prices</a></li>
     </ul>
     <ul class="m2">
@@ -1862,7 +1869,7 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
       <div class="n2svc">
         <a href="#private-gp"><span><b>Private GP</b><small>30 or 60 minutes, clinic or video</small></span><em>From £95</em></a>
         <a href="#skin-care"><span><b>Skin</b><small>Acne, eczema, peels</small></span><em>From £125</em></a>
-        <a href="#blood-tests"><span><b>Tests and screening</b><small>Blood tests, sexual health screening, health review</small></span><em>£95 plus tests</em></a>
+        <a href="#tests"><span><b>Tests and screening</b><small>Blood tests, sexual health screening, health review</small></span><em>£95 plus tests</em></a>
       </div>
       <p class="n2fine">Not sure which? <a href="#book">Start with a GP appointment</a>.</p>
       <ul class="n2facts"><li>Prescription written on the day.</li><li>Free to change or cancel up to 24 hours before.</li><li>Pay at your appointment.</li></ul>
@@ -1900,19 +1907,27 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
 <div class="bookbar home" id="homeBar" aria-hidden="true"><div><span class="lbl">Next available <b data-next-short>Tuesday</b></span><span class="display">From £95</span></div><a class="btn" href="#book" tabindex="-1">Book</a></div>
 <!-- PRIVATE GP -->
 <main id="v-private-gp" data-view hidden>
-<section class="band n2gphead"><div class="wrap n2gpgrid"><div>
+<section class="band n2gphead"><div class="wrap">
   <p class="crumb"><a href="#home">Home</a> / Private GP</p>
   <h1 class="page-h1">Private GP appointments</h1>
   <p class="n2lede">In Hornchurch or by video. No referral needed.</p>
+  <div class="n2gpgrid">
+  <div>
   <p class="n2label">How long do you need?</p>
   <div class="n2len">
     <a href="#book" data-preset="30"><span><b>30 minutes</b><small>One main concern, or a follow-up</small></span><em>£95</em></a>
     <a href="#book" data-preset="60"><span><b>60 minutes</b><small>Several concerns, or more time to talk</small></span><em>£175</em></a>
   </div>
-  <p class="n2fine">Not sure? Start with 30 minutes. Same price in clinic or by video; you choose on the next step.</p>
-  </div><div class="n2gpside"><ul class="n2facts n2col"><li>Prescription written on the day</li><li>Usually seen within a few days</li><li>See the same doctor next time</li><li>Pay at your appointment</li></ul>
+  <p class="n2fine">Not sure? Start with 30 minutes. Same price in clinic or by video.</p>
+  </div>
+  <div class="n2gpside">
+  <p class="n2label">Included</p>
+  <ul class="n2incl"><li>Prescription written on the day</li><li>Usually seen within a few days</li><li>The same doctor next time</li><li>Pay at your appointment</li></ul>
+  <p class="n2label n2extra">Extras</p>
   <a class="n2row" href="#prices"><span>Fit notes, letters and forms</span><em>From £20</em></a>
-</div></div></section>
+  </div>
+  </div>
+</div></section>
 <section class="band n2sand"><div class="wrap n2split n2even"><div>
   <h2 class="h2">Who you’ll see</h2>
   <div class="minidocs" data-pair>
@@ -1981,7 +1996,7 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
 
 <template id="tpl-health-checks">
 <section class="svchead tint-h"><div class="wrap svcgrid">
-  <div class="svccopy"><p class="crumb"><a href="#home">Home</a> / Health checks</p>
+  <div class="svccopy"><p class="crumb"><a href="#home">Home</a> / <a href="#tests">Tests and screening</a> / Health checks</p>
     <h1 class="page-h1">Health checks</h1><p class="svclede">Health checks are coming soon. Until then, a 60 minute appointment can cover a general review of your health.</p>
     <div class="hero6-actions"><a class="btn" href="#book" data-preset="60">Book 60 minutes</a></div>
     <ul class="svcfacts"><li>Coming soon</li><li>A 60 minute review is available now</li></ul></div>
@@ -2023,6 +2038,15 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
 </template>
 
 
+<template id="tpl-tests">
+<section class="svchead tint-g"><div class="wrap svcgrid"><div class="svccopy"><p class="crumb"><a href="#home">Home</a> / Tests and screening</p>
+<h1 class="page-h1">Tests and screening</h1><p class="svclede">Every test starts with a GP appointment, so you get the right tests and someone to explain the results.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="doors n2doors3">
+<a class="door" href="#blood-tests"><span class="dk">Taken here, explained by your GP</span><span class="dt">Blood tests</span><span class="dd">Your GP agrees which tests you need and what each costs. Blood is taken at Westland Medical Centre.</span><span class="dp">£95 appointment, plus tests <i aria-hidden="true">→</i></span></a>
+<a class="door" href="#sexual-health"><span class="dk">Private and confidential</span><span class="dt">Sexual health</span><span class="dd">Screening and advice, not on your NHS record unless you ask.</span><span class="dp">£95 appointment, plus tests <i aria-hidden="true">→</i></span></a>
+<a class="door" href="#health-checks"><span class="dk">An hour on your health</span><span class="dt">Health review</span><span class="dd">60 minutes going through your health with your GP, with any tests agreed first.</span><span class="dp">£175 <i aria-hidden="true">→</i></span></a>
+</div></div></section>
+</template>
 <template id="tpl-skin-care">
 <section class="svchead tint-g"><div class="wrap svcgrid"><div class="svccopy"><p class="crumb"><a href="#home">Home</a> / Skin</p>
 <h1 class="page-h1">Skin</h1><p class="svclede">Whether something needs treating or you’d like your skin to look and feel its best, you’re in a CQC-registered clinic, under the same roof as your GP.</p></div></div></section>
@@ -2053,8 +2077,8 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
 <section class="band closing"><div class="wrap"><h2 class="h2">Not sure which?</h2><p>Call us and we’ll help you choose, or start with a skin consultation.</p><div class="hero6-actions"><a class="btn" href="#skin">Skin consultation</a><a class="btn ghost" href="#home" data-call>Call 01708 946 095</a></div></div></section>
 </template>
 <template id="tpl-blood-tests">
-<section class="svchead tint-g"><div class="wrap svcgrid"><div class="svccopy"><p class="crumb"><a href="#home">Home</a> / Blood tests</p>
-<h1 class="page-h1">Blood tests</h1><p class="n2fine">Also: <a href="#sexual-health">Sexual health</a>, <a href="#health-checks">Health checks</a></p><p class="svclede">Taken here at Westland Medical Centre, sent to an accredited laboratory, and explained to you by your GP.</p>
+<section class="svchead tint-g"><div class="wrap svcgrid"><div class="svccopy"><p class="crumb"><a href="#home">Home</a> / <a href="#tests">Tests and screening</a> / Blood tests</p>
+<h1 class="page-h1">Blood tests</h1><p class="svclede">Taken here at Westland Medical Centre, sent to an accredited laboratory, and explained to you by your GP.</p>
 <div class="hero6-actions"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#contact">Ask a question</a></div>
 <ul class="svcfacts"><li>Results usually in 2 to 5 working days</li><li>Price agreed before anything is taken</li><li>Explained by your GP</li></ul></div></div></section>
 <section class="band"><div class="wrap"><h2 class="h2">How it works</h2><ol class="tline"><li><span class="when">Step 1</span><b>See your GP first</b><p>A 30 minute appointment, in clinic or by video, so we know which tests are right for you and why.</p></li><li><span class="when">Step 2</span><b>Agree the tests and the price</b><p>Your GP tells you exactly what each test costs. Nothing is taken until you agree.</p></li><li><span class="when">Step 3</span><b>Have your blood taken here</b><p>A short appointment at Westland Medical Centre, usually in the morning.</p></li><li><span class="when">Step 4</span><b>Hear what it means</b><p>We contact you when results are back. If anything needs action, your GP calls you.</p></li></ol></div></section>
@@ -2063,7 +2087,7 @@ body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
 <section class="band closing"><div class="wrap"><h2 class="h2">Book an appointment</h2><p>Tests are priced and agreed before anything is taken.</p><div class="hero6-actions"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#home" data-call>Call 01708 946 095</a></div></div></section>
 </template>
 <template id="tpl-sexual-health">
-<section class="svchead tint-g"><div class="wrap svcgrid"><div class="svccopy"><p class="crumb"><a href="#home">Home</a> / Sexual health</p>
+<section class="svchead tint-g"><div class="wrap svcgrid"><div class="svccopy"><p class="crumb"><a href="#home">Home</a> / <a href="#tests">Tests and screening</a> / Sexual health</p>
 <h1 class="page-h1">Sexual health</h1><p class="svclede">Confidential screening and advice, with a GP who has seen it all before. Nothing you say will surprise us.</p>
 <div class="hero6-actions"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#contact">Ask a question</a></div>
 <ul class="svcfacts"><li>Confidential</li><li>A chaperone if you’d like one</li></ul></div></div></section>
@@ -2337,7 +2361,7 @@ document.documentElement.lang='en-GB';window.__flip=true; /* fixed order: Dr Sek
   var DOCS0=[{id:'any',label:'First available',full:'First available GP'},{id:'tt',label:'Dr Tuyindi',full:'Dr Tatiana Tuyindi'},{id:'ps',label:'Dr Sekaran',full:'Dr Preshgena Sekaran'}];var DOCS=window.__flip?[DOCS0[0],DOCS0[2],DOCS0[1]]:DOCS0;
   var VIEWS=['home','private-gp','book','book-details','book-time','booked'];
   function oldHash(){if(location.hash==='#manage'||location.hash==='#health-form')history.replaceState(null,'','#patients')}oldHash();window.addEventListener('hashchange',oldHash);
-  var PAGES=['prices','skin-care','skin','skin-treatments','blood-tests','sexual-health','contact','patients','womens-health','mens-health','health-checks','urgent-care','privacy','booking-terms','complaints','accessibility','cookies'];
+  var PAGES=['prices','tests','skin-care','skin','skin-treatments','blood-tests','sexual-health','contact','patients','womens-health','mens-health','health-checks','urgent-care','privacy','booking-terms','complaints','accessibility','cookies'];
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var days=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1);
   while(days.length<5){if(d.getDay()!==0&&d.getDay()!==6)days.push(new Date(d));d.setDate(d.getDate()+1)}
@@ -2382,7 +2406,7 @@ var META={home:['TINDRA | Private GP in Hornchurch | £95 appointments','Private
 'mens-health':["Men's health GP in Hornchurch | TINDRA","A confidential private GP appointment in Hornchurch. 30 minutes £95, 60 minutes £175."],
 'health-checks':['Health checks in Hornchurch | TINDRA','Health checks are coming soon. A 60 minute GP appointment can cover a general review now.'],
 'skin':['Acne, eczema and psoriasis care in Hornchurch | TINDRA','GP-led skin consultations in Hornchurch for acne, eczema and psoriasis. Consultation and treatment plan £125.'],
-'skin-care':['Skin clinic in Hornchurch | TINDRA','Skin conditions treated by a GP, plus professional skin peels, at TINDRA in Hornchurch.'],
+'tests':['Private blood tests and screening in Hornchurch | TINDRA','Blood tests, sexual health screening and a 60 minute health review, each starting with a GP appointment.'],'skin-care':['Skin clinic in Hornchurch | TINDRA','Skin conditions treated by a GP, plus professional skin peels, at TINDRA in Hornchurch.'],
 'skin-treatments':['Skin peels in Hornchurch | TINDRA','Professional skin peels from £95 at TINDRA, Hornchurch, after a skin check with a GP. Book online.'],
 'manage':['Your booking | TINDRA','Change or cancel your TINDRA appointment.'],
 'health-form':['Before you come | TINDRA','A short health form before your TINDRA appointment.'],
